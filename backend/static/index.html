@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jarvis</title>
+    <link rel="stylesheet" href="/static/style.css?v=7">
+</head>
+<body data-mode="chat">
+    <main class="app-shell">
+        <aside class="sidebar" id="sidebar" aria-label="Pannello Jarvis">
+            <div class="brand">
+                <div class="brand-mark">J</div>
+                <div>
+                    <h1>Jarvis</h1>
+                    <p id="mode-label">Chat</p>
+                </div>
+            </div>
+
+            <div class="mode-switch" id="mode-switch" role="group" aria-label="Modalita Jarvis">
+                <button type="button" id="chat-mode-btn" class="mode-btn active">Chat</button>
+                <button type="button" id="voice-mode-btn" class="mode-btn">Voce</button>
+            </div>
+
+            <div class="sidebar-actions">
+                <button type="button" id="new-chat-btn" class="side-btn active">Nuova chat</button>
+            </div>
+
+            <div class="language-panel">
+                <div id="language-label" class="language-label">Lingua</div>
+                <div class="language-switch" id="language-switch" role="group" aria-label="Lingua">
+                    <button type="button" class="language-btn" data-language="de">DE</button>
+                    <button type="button" class="language-btn" data-language="en">EN</button>
+                    <button type="button" class="language-btn" data-language="it">IT</button>
+                </div>
+            </div>
+
+            <footer>Jarvis v1.0 · UI v7</footer>
+        </aside>
+
+        <section class="chat-shell" aria-label="Jarvis">
+            <div id="voice-view" class="voice-view" aria-live="polite">
+                <div class="voice-core" id="voice-core">
+                    <div class="voice-ring ring-one"></div>
+                    <div class="voice-ring ring-two"></div>
+                    <button type="button" id="voice-button" class="voice-button" aria-label="Microfono">
+                        <span class="voice-mark">J</span>
+                    </button>
+                </div>
+                <div id="voice-status" class="voice-status">Pronto</div>
+                <div id="voice-detail" class="voice-detail">Premi il nucleo e parla dopo il segnale del browser.</div>
+            </div>
+
+            <div id="messages" class="messages">
+                <div class="empty-state">
+                    <div class="empty-mark">J</div>
+                    <h2>Come posso aiutarti?</h2>
+                </div>
+            </div>
+
+            <form id="composer" class="composer">
+                <textarea
+                    id="chat-input"
+                    rows="1"
+                    placeholder="Scrivi un messaggio a Jarvis"
+                    autofocus
+                ></textarea>
+                <button type="submit" id="send-btn" class="send-btn" aria-label="Invia">
+                    <span aria-hidden="true">↑</span>
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const messages = [];
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const recognition = SpeechRecognition ? new SpeechRecognition() : null;
+        const languageConfig = {
+            it: {
+                htmlLang: 'it',
+                speechLang: 'it-IT',
+                name: 'italiano',
+                answerInstruction: 'Rispondi in italiano.',
+                labels: {
+                    chat: 'Chat',
+                    voice: 'Voce',
+                    modeAria: 'Modalita Jarvis',
+                    newChat: 'Nuova chat',
+                    language: 'Lingua',
+                    sidebar: 'Pannello Jarvis',
+                    inputPlaceholder: 'Scrivi un messaggio a Jarvis',
+                    send: 'Invia',
+                    ready: 'Pronto',
+                    unsupported: 'Voce non supportata',
+                    loaded: 'UI v7 caricata. Premi Voce e poi il nucleo.',
+                    voiceIntro: 'Premi il nucleo e parla dopo il segnale del browser.',
+                    speakNow: 'Parla ora.',
+                    hearing: 'Ti sento',
+                    listeningPhrase: 'Sto ascoltando la frase.',
+                    processingSpeech: 'Elaboro quello che hai detto.',
+                    didNotUnderstand: 'Non ho capito',
+                    retryCloser: 'Premi di nuovo e parla più vicino al microfono.',
+                    noSpeech: 'Non ho rilevato voce.',
+                    micDenied: 'Permesso microfono negato.',
+                    micUnavailable: 'Microfono non disponibile.',
+                    checkMic: 'Controlla i permessi del browser e riprova.',
+                    retryShorter: 'Riprova con una frase più breve.',
+                    retryClearer: 'Riprova con una frase più chiara.',
+                    heard: 'Ho sentito: ',
+                    thinking: 'Sto pensando',
+                    sending: 'Invio la richiesta a Jarvis.',
+                    answering: 'Rispondo',
+                    tapAgain: 'Premi il nucleo per parlare di nuovo.',
+                    noBrowserVoice: 'Questo browser non supporta il riconoscimento vocale.',
+                    tryChrome: 'Prova con Chrome o Edge su localhost.',
+                    micClick: 'Click microfono ricevuto.',
+                    requestingMic: 'Richiedo il microfono.',
+                    micBusy: 'Microfono già attivo o non disponibile.',
+                    contactError: 'Non sono riuscito a contattare Jarvis.',
+                    generationError: 'Non sono riuscito a generare una risposta.',
+                    speechError: 'Non riesco a riprodurre la voce del browser.',
+                    emptyTitle: 'Come posso aiutarti?',
+                    languageChanged: 'Lingua cambiata in italiano.'
+                }
+            },
+            en: {
+                htmlLang: 'en',
+                speechLang: 'en-US',
+                name: 'English',
+                answerInstruction: 'Answer in English.',
+                labels: {
+                    chat: 'Chat',
+                    voice: 'Voice',
+                    modeAria: 'Jarvis mode',
+                    newChat: 'New chat',
+                    language: 'Language',
+                    sidebar: 'Jarvis panel',
+                    inputPlaceholder: 'Message Jarvis',
+                    send: 'Send',
+                    ready: 'Ready',
+                    unsupported: 'Voice not supported',
+                    loaded: 'UI v7 loaded. Press Voice, then the core.',
+                    voiceIntro: 'Press the core and speak after the browser prompt.',
+                    speakNow: 'Speak now.',
+                    hearing: 'I hear you',
+                    listeningPhrase: 'Listening to the sentence.',
+                    processingSpeech: 'Processing what you said.',
+                    didNotUnderstand: 'I did not understand',
+                    retryCloser: 'Press again and speak closer to the microphone.',
+                    noSpeech: 'I did not detect speech.',
+                    micDenied: 'Microphone permission denied.',
+                    micUnavailable: 'Microphone unavailable.',
+                    checkMic: 'Check browser permissions and try again.',
+                    retryShorter: 'Try again with a shorter sentence.',
+                    retryClearer: 'Try again with a clearer sentence.',
+                    heard: 'I heard: ',
+                    thinking: 'Thinking',
+                    sending: 'Sending the request to Jarvis.',
+                    answering: 'Answering',
+                    tapAgain: 'Press the core to speak again.',
+                    noBrowserVoice: 'This browser does not support speech recognition.',
+                    tryChrome: 'Try Chrome or Edge on localhost.',
+                    micClick: 'Microphone click received.',
+                    requestingMic: 'Requesting microphone.',
+                    micBusy: 'Microphone already active or unavailable.',
+                    contactError: 'I could not contact Jarvis.',
+                    generationError: 'I could not generate a response.',
+                    speechError: 'I cannot play the browser voice.',
+                    emptyTitle: 'How can I help?',
+                    languageChanged: 'Language changed to English.'
+                }
+            },
+            de: {
+                htmlLang: 'de',
+                speechLang: 'de-DE',
+                name: 'Deutsch',
+                answerInstruction: 'Antworte auf Deutsch.',
+                labels: {
+                    chat: 'Chat',
+                    voice: 'Stimme',
+                    modeAria: 'Jarvis-Modus',
+                    newChat: 'Neuer Chat',
+                    language: 'Sprache',
+                    sidebar: 'Jarvis-Bedienfeld',
+                    inputPlaceholder: 'Nachricht an Jarvis',
+                    send: 'Senden',
+                    ready: 'Bereit',
+                    unsupported: 'Sprache nicht unterstützt',
+                    loaded: 'UI v7 geladen. Druecke Stimme und dann den Kern.',
+                    voiceIntro: 'Druecke den Kern und sprich nach der Browser-Abfrage.',
+                    speakNow: 'Sprich jetzt.',
+                    hearing: 'Ich hoere dich',
+                    listeningPhrase: 'Ich hoere den Satz.',
+                    processingSpeech: 'Ich verarbeite, was du gesagt hast.',
+                    didNotUnderstand: 'Ich habe dich nicht verstanden',
+                    retryCloser: 'Druecke erneut und sprich naeher am Mikrofon.',
+                    noSpeech: 'Ich habe keine Stimme erkannt.',
+                    micDenied: 'Mikrofonberechtigung verweigert.',
+                    micUnavailable: 'Mikrofon nicht verfuegbar.',
+                    checkMic: 'Pruefe die Browserberechtigungen und versuche es erneut.',
+                    retryShorter: 'Versuche es mit einem kuerzeren Satz.',
+                    retryClearer: 'Versuche es mit einem klareren Satz.',
+                    heard: 'Ich habe gehoert: ',
+                    thinking: 'Ich denke nach',
+                    sending: 'Ich sende die Anfrage an Jarvis.',
+                    answering: 'Ich antworte',
+                    tapAgain: 'Druecke den Kern, um erneut zu sprechen.',
+                    noBrowserVoice: 'Dieser Browser unterstuetzt keine Spracherkennung.',
+                    tryChrome: 'Versuche Chrome oder Edge auf localhost.',
+                    micClick: 'Mikrofon-Klick empfangen.',
+                    requestingMic: 'Mikrofon wird angefordert.',
+                    micBusy: 'Mikrofon ist bereits aktiv oder nicht verfuegbar.',
+                    contactError: 'Ich konnte Jarvis nicht erreichen.',
+                    generationError: 'Ich konnte keine Antwort erzeugen.',
+                    speechError: 'Ich kann die Browser-Stimme nicht abspielen.',
+                    emptyTitle: 'Wie kann ich helfen?',
+                    languageChanged: 'Sprache auf Deutsch umgestellt.'
+                }
+            }
+        };
+        let mode = 'chat';
+        let currentLanguage = languageConfig[localStorage.getItem('jarvisLanguage')]
+            ? localStorage.getItem('jarvisLanguage')
+            : 'it';
+        let pending = false;
+        let listening = false;
+        let voiceResultReceived = false;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('chat-mode-btn').addEventListener('click', () => setMode('chat'));
+            document.getElementById('voice-mode-btn').addEventListener('click', () => setMode('voice'));
+            document.getElementById('new-chat-btn').addEventListener('click', newChat);
+            document.getElementById('voice-button').addEventListener('click', toggleVoice);
+            document.querySelectorAll('.language-btn').forEach((button) => {
+                button.addEventListener('click', () => setLanguage(button.dataset.language, { speak: false }));
+            });
+            document.getElementById('composer').addEventListener('submit', sendMessage);
+            document.getElementById('chat-input').addEventListener('input', resizeComposer);
+            document.getElementById('chat-input').addEventListener('keydown', handleComposerKeydown);
+            applyLanguage();
+            setVoiceDetail(t('loaded'));
+            sendFrontendEvent('ui_loaded', recognition ? 'speech-recognition-supported' : 'speech-recognition-missing');
+            renderMessages();
+        });
+
+        if (recognition) {
+            recognition.lang = languageConfig[currentLanguage].speechLang;
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                listening = true;
+                voiceResultReceived = false;
+                setVoiceState('listening', t('speakNow'));
+                setVoiceDetail(t('speakNow'));
+                sendFrontendEvent('voice_start');
+            };
+
+            recognition.onspeechstart = () => {
+                setVoiceState('listening', t('hearing'));
+                setVoiceDetail(t('listeningPhrase'));
+                sendFrontendEvent('voice_speech_start');
+            };
+
+            recognition.onspeechend = () => {
+                setVoiceDetail(t('processingSpeech'));
+                sendFrontendEvent('voice_speech_end');
+                try {
+                    recognition.stop();
+                } catch {
+                    // The recognizer may already be stopped by the browser.
+                }
+            };
+
+            recognition.onend = () => {
+                listening = false;
+                sendFrontendEvent('voice_end', voiceResultReceived ? 'with-result' : 'without-result');
+                if (!pending && mode === 'voice' && !voiceResultReceived) {
+                    setVoiceState('idle', t('didNotUnderstand'));
+                    setVoiceDetail(t('retryCloser'));
+                } else if (!pending && mode === 'voice') {
+                    setVoiceState('idle', t('ready'));
+                }
+            };
+
+            recognition.onerror = (event) => {
+                listening = false;
+                sendFrontendEvent('voice_error', event.error || 'unknown');
+                const message = event.error === 'no-speech'
+                    ? t('noSpeech')
+                    : event.error === 'not-allowed'
+                        ? t('micDenied')
+                        : t('micUnavailable');
+                setVoiceState('idle', message);
+                setVoiceDetail(t('checkMic'));
+            };
+
+            recognition.onnomatch = () => {
+                voiceResultReceived = false;
+                sendFrontendEvent('voice_no_match');
+                setVoiceState('idle', t('didNotUnderstand'));
+                setVoiceDetail(t('retryShorter'));
+            };
+
+            recognition.onresult = (event) => {
+                voiceResultReceived = true;
+                const transcript = Array.from(event.results)
+                    .map((result) => result[0]?.transcript || '')
+                    .join(' ')
+                    .trim();
+
+                if (transcript) {
+                    setVoiceDetail(t('heard') + transcript);
+                    sendFrontendEvent('voice_result', transcript);
+                    if (!handleLanguageVoiceCommand(transcript)) {
+                        askVoice(transcript);
+                    }
+                } else {
+                    setVoiceState('idle', t('didNotUnderstand'));
+                    setVoiceDetail(t('retryClearer'));
+                }
+            };
+        }
+
+        function t(key) {
+            return languageConfig[currentLanguage].labels[key] || languageConfig.it.labels[key] || key;
+        }
+
+        function applyLanguage() {
+            const config = languageConfig[currentLanguage];
+            document.documentElement.lang = config.htmlLang;
+            document.getElementById('sidebar').setAttribute('aria-label', t('sidebar'));
+            document.getElementById('mode-switch').setAttribute('aria-label', t('modeAria'));
+            document.getElementById('language-switch').setAttribute('aria-label', t('language'));
+            document.getElementById('mode-label').textContent = mode === 'chat' ? t('chat') : t('voice');
+            document.getElementById('chat-mode-btn').textContent = t('chat');
+            document.getElementById('voice-mode-btn').textContent = t('voice');
+            document.getElementById('new-chat-btn').textContent = t('newChat');
+            document.getElementById('language-label').textContent = t('language');
+            document.getElementById('chat-input').placeholder = t('inputPlaceholder');
+            document.getElementById('send-btn').setAttribute('aria-label', t('send'));
+            document.getElementById('voice-button').setAttribute('aria-label', t('voice'));
+            document.querySelectorAll('.language-btn').forEach((button) => {
+                button.classList.toggle('active', button.dataset.language === currentLanguage);
+            });
+            if (recognition) {
+                recognition.lang = config.speechLang;
+            }
+        }
+
+        function setLanguage(language, options = {}) {
+            if (!languageConfig[language]) return;
+            stopListening();
+            window.speechSynthesis.cancel();
+            currentLanguage = language;
+            localStorage.setItem('jarvisLanguage', language);
+            applyLanguage();
+            renderMessages();
+            const detail = languageConfig[language].labels.languageChanged;
+            setVoiceState('idle', t('ready'));
+            setVoiceDetail(detail);
+            sendFrontendEvent('language_change', language);
+            if (options.speak) {
+                speakAnswer(detail);
+            }
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function formatAssistantText(value) {
+            return escapeHtml(value).replace(/\n/g, '<br>');
+        }
+
+        function textForSpeech(value) {
+            return String(value ?? '')
+                .replace(/```[\s\S]*?```/g, ' blocco di codice ')
+                .replace(/[#*_`>\[\]()]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function resizeComposer() {
+            const input = document.getElementById('chat-input');
+            input.style.height = 'auto';
+            input.style.height = Math.min(input.scrollHeight, 180) + 'px';
+        }
+
+        function handleComposerKeydown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage(event);
+            }
+        }
+
+        function setMode(nextMode) {
+            mode = nextMode;
+            sendFrontendEvent('mode_change', nextMode);
+            document.body.dataset.mode = nextMode;
+            document.getElementById('chat-mode-btn').classList.toggle('active', nextMode === 'chat');
+            document.getElementById('voice-mode-btn').classList.toggle('active', nextMode === 'voice');
+            document.getElementById('mode-label').textContent = nextMode === 'chat' ? t('chat') : t('voice');
+
+            if (nextMode === 'voice') {
+                window.speechSynthesis.cancel();
+                setVoiceState('idle', recognition ? t('ready') : t('unsupported'));
+                setVoiceDetail(recognition
+                    ? t('voiceIntro')
+                    : t('noBrowserVoice'));
+            } else {
+                stopListening();
+                window.speechSynthesis.cancel();
+                document.getElementById('chat-input').focus();
+            }
+        }
+
+        function renderMessages() {
+            const container = document.getElementById('messages');
+
+            if (!messages.length) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-mark">J</div>
+                        <h2>${escapeHtml(t('emptyTitle'))}</h2>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = messages.map((message) => {
+                if (message.role === 'assistant') {
+                    return `
+                        <article class="answer-card">
+                            <div class="answer-header">
+                                <div class="avatar">J</div>
+                                <span>Jarvis</span>
+                            </div>
+                            <div class="answer-body">${formatAssistantText(message.content)}</div>
+                        </article>
+                    `;
+                }
+
+                return `
+                    <article class="message user">
+                        <div class="avatar">Tu</div>
+                        <div class="bubble">${formatAssistantText(message.content)}</div>
+                    </article>
+                `;
+            }).join('');
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function setPending(isPending) {
+            pending = isPending;
+            document.querySelector('.send-btn').disabled = isPending;
+            document.getElementById('chat-input').disabled = isPending;
+            document.getElementById('voice-button').disabled = isPending && !listening;
+        }
+
+        function newChat() {
+            messages.length = 0;
+            renderMessages();
+            const input = document.getElementById('chat-input');
+            input.value = '';
+            resizeComposer();
+            setVoiceState('idle', t('ready'));
+            setVoiceDetail(t('voiceIntro'));
+            if (mode === 'chat') {
+                input.focus();
+            }
+        }
+
+        function sendMessage(event) {
+            if (event) event.preventDefault();
+            if (pending) return;
+
+            const input = document.getElementById('chat-input');
+            const prompt = input.value.trim();
+            if (!prompt) return;
+
+            messages.push({ role: 'user', content: prompt });
+            messages.push({ role: 'assistant', content: t('thinking') + '...' });
+            input.value = '';
+            resizeComposer();
+            renderMessages();
+            setPending(true);
+
+            fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ prompt: localizedPrompt(prompt) })
+            })
+            .then((response) => response.json())
+            .then((data) => {
+                messages.pop();
+                if (data.status === 'success') {
+                    messages.push({ role: 'assistant', content: data.result });
+                } else {
+                    messages.push({ role: 'assistant', content: data.error || t('generationError') });
+                }
+                renderMessages();
+            })
+            .catch((error) => {
+                messages.pop();
+                messages.push({ role: 'assistant', content: t('contactError') + ': ' + error.message });
+                renderMessages();
+            })
+            .finally(() => {
+                setPending(false);
+                input.focus();
+            });
+        }
+
+        function toggleVoice() {
+            setVoiceDetail(t('micClick'));
+            sendFrontendEvent('voice_button_click', recognition ? 'recognition-ready' : 'recognition-missing');
+            if (!recognition) {
+                setVoiceState('idle', t('unsupported'));
+                setVoiceDetail(t('tryChrome'));
+                return;
+            }
+
+            if (listening) {
+                stopListening();
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+            try {
+                setVoiceDetail(t('requestingMic'));
+                sendFrontendEvent('voice_start_requested');
+                recognition.start();
+            } catch (error) {
+                setVoiceState('idle', t('ready'));
+                setVoiceDetail(t('micBusy'));
+                sendFrontendEvent('voice_start_failed', error.message || 'unknown');
+            }
+        }
+
+        function stopListening() {
+            if (recognition && listening) {
+                recognition.stop();
+            }
+            listening = false;
+        }
+
+        function askVoice(prompt) {
+            if (pending) return;
+
+            setPending(true);
+            setVoiceState('thinking', t('thinking'));
+            setVoiceDetail(t('sending'));
+            sendFrontendEvent('voice_chat_request', prompt);
+
+            fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ prompt: localizedPrompt(prompt) })
+            })
+            .then((response) => response.json())
+            .then((data) => {
+                const answer = data.status === 'success'
+                    ? data.result
+                    : (data.error || t('generationError'));
+                sendFrontendEvent('voice_chat_response', data.status || 'unknown');
+                speakAnswer(answer);
+            })
+            .catch(() => {
+                sendFrontendEvent('voice_chat_fetch_error');
+                speakAnswer(t('contactError'));
+            })
+            .finally(() => {
+                setPending(false);
+            });
+        }
+
+        function speakAnswer(answer) {
+            const cleanAnswer = textForSpeech(answer);
+            if (!cleanAnswer) {
+                setVoiceState('idle', t('ready'));
+                return;
+            }
+
+            const utterance = new SpeechSynthesisUtterance(cleanAnswer);
+            utterance.lang = languageConfig[currentLanguage].speechLang;
+            utterance.rate = 1;
+            utterance.pitch = 0.92;
+            utterance.onstart = () => setVoiceState('speaking', t('answering'));
+            utterance.onend = () => {
+                setVoiceState('idle', t('ready'));
+                setVoiceDetail(t('tapAgain'));
+            };
+            utterance.onerror = () => {
+                setVoiceState('idle', t('ready'));
+                setVoiceDetail(t('speechError'));
+            };
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utterance);
+            sendFrontendEvent('speech_synthesis_speak');
+        }
+
+        function setVoiceState(state, label) {
+            const core = document.getElementById('voice-core');
+            core.dataset.state = state;
+            document.getElementById('voice-status').textContent = label;
+        }
+
+        function setVoiceDetail(label) {
+            document.getElementById('voice-detail').textContent = label;
+        }
+
+        function localizedPrompt(prompt) {
+            return `${languageConfig[currentLanguage].answerInstruction}\n\nUser request:\n${prompt}`;
+        }
+
+        function handleLanguageVoiceCommand(transcript) {
+            const normalized = transcript
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
+
+            const isLanguageCommand = [
+                'cambia lingua',
+                'cambia la lingua',
+                'switch to',
+                'change language',
+                'change the language',
+                'sprache wechseln',
+                'sprache andern',
+                'wechsle zu',
+            ].some((phrase) => normalized.includes(phrase));
+
+            if (!isLanguageCommand) return false;
+
+            const target = detectLanguageTarget(normalized);
+            if (!target) return false;
+
+            setLanguage(target, { speak: true });
+            return true;
+        }
+
+        function detectLanguageTarget(value) {
+            if (/\b(italiano|italian|italienisch|italien)\b/.test(value)) return 'it';
+            if (/\b(inglese|english|englisch)\b/.test(value)) return 'en';
+            if (/\b(tedesco|german|deutsch)\b/.test(value)) return 'de';
+            return null;
+        }
+
+        function sendFrontendEvent(event, detail = '') {
+            fetch('/api/frontend-event', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ event, detail: String(detail) }),
+                keepalive: true,
+            }).catch(() => {});
+        }
+    </script>
+</body>
+</html>
