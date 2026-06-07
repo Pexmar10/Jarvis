@@ -1,0 +1,1222 @@
+Cannot exec '../.venv/bin/python': Operation not permitted
+2026-06-06 14:02:50,370 [INFO] audit_logger: AuditLogger initialized. Log directory: /Users/Marco/Documents/programming/Jarvis/data/logs
+2026-06-06 14:02:50,370 [INFO] user_auth: UserAuthenticator initialized with 2 authorized user(s)
+2026-06-06 14:02:50,371 [INFO] tools_registry: ToolsRegistry initialized with 0 built-in tool(s)
+2026-06-06 14:02:50,373 [INFO] projector_tool: Projector Tool initialized
+2026-06-06 14:02:50,375 [INFO] projector_tool: Projector Tool initialized
+2026-06-06 14:02:50,444 [INFO] jarvis_core: Using OpenAI API for /api/chat
+2026-06-06 14:02:50,444 [INFO] jarvis_core: Jarvis Core initialized
+2026-06-06 14:02:50,445 [INFO] jarvis_core: Starting Jarvis backend...
+2026-06-06 14:02:50,445 [INFO] jarvis_core: 
+        Jarvis Configuration:
+        - Workspace: /Users/Marco/Documents/programming/Jarvis/data
+        - Authorized Telegram Users: 2
+        - Telegram Whitelist: /Users/Marco/Documents/programming/Jarvis/backend/telegram_whitelist.json
+        - Filesystem Allowlist: /Users/Marco/Documents/programming/Jarvis/backend/filesystem_allowlist.json
+        - Allowed Filesystem Roots: 2
+        - Codex Guide: /Users/Marco/Documents/programming/Jarvis/data/documents/codex_guidance.md
+        - Codex Binary: /Users/Marco/.vscode/extensions/openai.chatgpt-26.513.21555-darwin-x64/bin/macos-x86_64/codex
+        - Codex Timeout: 120s
+        - Chat Provider: openai
+        - OpenAI Model: gpt-5-mini
+        - OpenAI Timeout: 60s
+        - Home Provider: disabled
+        - Log Level: INFO
+        - Log Directory: /Users/Marco/Documents/programming/Jarvis/data/logs
+        
+2026-06-06 14:02:50,446 [INFO] jarvis_core: Web interface started at http://localhost:8000
+2026-06-06 14:02:50,650 [INFO] jarvis_core: Jarvis backend is now running (polling mode)...
+2026-06-06 14:02:50,651 [INFO] jarvis_core: Waiting for messages on Telegram...
+2026-06-06 14:02:50,859 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getMe "HTTP/1.1 200 OK"
+2026-06-06 14:02:50,976 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/setMyCommands "HTTP/1.1 200 OK"
+2026-06-06 14:02:50,976 [INFO] jarvis_core: Telegram command menu synchronized
+2026-06-06 14:02:51,001 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/deleteWebhook "HTTP/1.1 200 OK"
+2026-06-06 14:02:51,002 [INFO] telegram.ext.Application: Application started
+2026-06-06 14:02:59,129 [INFO] projector_tool: Turning on projector...
+2026-06-06 14:02:59,129 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 14:02:59,130 [INFO] web_interface: Chat executed: Antworte auf Deutsch.
+
+User request:
+Mach den Proj
+2026-06-06 14:02:59,141 [INFO] projector_tool: Turning on projector...
+2026-06-06 14:02:59,142 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 14:03:01,181 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:03:11,316 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:03:21,471 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:03:31,591 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:03:41,730 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:03:51,867 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:04:02,005 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:04:12,142 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:04:22,279 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:04:23,548 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 14:04:23,550 [INFO] web_interface: Frontend event: ui_loaded | speech-recognition-supported
+2026-06-06 14:04:23,553 [INFO] web_interface: Frontend event: speech_voices_available | Alex (en-US), Alice (it-IT), Alva (sv-SE), Amelie (fr-CA), Carmit (he-IL), Damayanti (id-ID), Daniel (en-GB), Diego (es-AR), Ellen (nl-BE), Fiona (en-SCOTLAND), Fred (en-US), Ioana (ro-RO), Joana (pt-
+2026-06-06 14:04:29,978 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 14:04:29,984 [INFO] web_interface: Frontend event: ui_loaded | speech-recognition-supported
+2026-06-06 14:04:29,989 [INFO] web_interface: Frontend event: speech_voices_available | Alex (en-US), Alice (it-IT), Alva (sv-SE), Amelie (fr-CA), Anna (de-DE), Carmit (he-IL), Damayanti (id-ID), Daniel (en-GB), Diego (es-AR), Ellen (nl-BE), Fiona (en-SCOTLAND), Fred (en-US), Ioana (ro-R
+2026-06-06 14:04:32,326 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:04:35,589 [INFO] web_interface: Frontend event: mode_change | chat
+2026-06-06 14:04:36,642 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 14:04:38,790 [INFO] web_interface: Frontend event: mode_change | chat
+2026-06-06 14:04:40,976 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 14:04:41,475 [INFO] web_interface: Frontend event: voice_button_click | recognition-ready
+2026-06-06 14:04:41,485 [INFO] web_interface: Frontend event: voice_start_requested
+2026-06-06 14:04:41,491 [INFO] web_interface: Frontend event: voice_error | not-allowed
+2026-06-06 14:04:41,494 [INFO] web_interface: Frontend event: voice_end | without-result
+2026-06-06 14:04:42,376 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:04:42,708 [INFO] web_interface: Frontend event: mode_change | chat
+2026-06-06 14:04:52,430 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:04:56,211 [INFO] projector_tool: Turning on projector...
+2026-06-06 14:04:56,212 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 14:04:56,212 [INFO] web_interface: Chat executed: Antworte auf Deutsch. Antworte nicht auf Italienis
+2026-06-06 14:05:02,523 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:05:05,900 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 14:05:07,811 [INFO] web_interface: Frontend event: mode_change | chat
+2026-06-06 14:05:12,661 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:05:22,797 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:05:32,846 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:05:42,972 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:05:53,110 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:06:03,157 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:06:13,281 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:06:23,330 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:06:33,454 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:06:43,592 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:06:53,730 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:07:03,868 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:07:14,006 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:07:24,143 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:07:34,281 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:07:44,419 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:07:54,558 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:08:04,695 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:08:14,831 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:08:24,970 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:08:35,107 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:08:45,246 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:08:55,383 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:09:05,520 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:09:15,658 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:09:25,795 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:09:35,936 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:09:45,986 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:09:56,106 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:10:06,244 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:10:16,381 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:10:26,518 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:10:36,656 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:10:46,794 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:10:56,844 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:11:06,968 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:11:17,108 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:11:27,245 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:11:37,383 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:11:47,518 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:11:57,654 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:12:07,793 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:12:17,929 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:12:28,069 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:12:38,206 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:12:48,343 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:12:58,393 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:13:08,525 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:13:18,666 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:13:28,805 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:13:38,944 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:13:49,083 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:13:59,132 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:14:09,258 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:14:19,306 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:14:29,356 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:14:39,466 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:14:49,600 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:14:52,167 [ERROR] telegram.ext.Application: No error handlers are registered, logging exception.
+Traceback (most recent call last):
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/httpx/_transports/default.py", line 394, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/httpcore/_async/connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/httpcore/_async/connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        pool_request.request
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/httpcore/_async/connection.py", line 103, in handle_async_request
+    return await self._connection.handle_async_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/httpcore/_async/http11.py", line 136, in handle_async_request
+    raise exc
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/httpcore/_async/http11.py", line 106, in handle_async_request
+    ) = await self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/httpcore/_async/http11.py", line 177, in _receive_response_headers
+    event = await self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/httpcore/_async/http11.py", line 231, in _receive_event
+    raise RemoteProtocolError(msg)
+httpcore.RemoteProtocolError: Server disconnected without sending a response.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/telegram/request/_httpxrequest.py", line 279, in do_request
+    res = await self._client.request(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/httpx/_client.py", line 1540, in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/httpx/_client.py", line 1629, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/httpx/_client.py", line 1657, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/httpx/_client.py", line 1694, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/httpx/_client.py", line 1730, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/httpx/_transports/default.py", line 393, in handle_async_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.RemoteProtocolError: Server disconnected without sending a response.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/telegram/ext/_utils/networkloop.py", line 161, in network_retry_loop
+    await do_action()
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/telegram/ext/_utils/networkloop.py", line 154, in do_action
+    action_cb_task.result()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/telegram/ext/_updater.py", line 340, in polling_action_cb
+    updates = await self.bot.get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/telegram/ext/_extbot.py", line 672, in get_updates
+    updates = await super().get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/telegram/_bot.py", line 4865, in get_updates
+    await self._post(
+    ^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    ),
+    ^
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/telegram/_bot.py", line 704, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/telegram/ext/_extbot.py", line 370, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/telegram/_bot.py", line 733, in _do_post
+    result = await request.post(
+             ^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/telegram/request/_baserequest.py", line 198, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/telegram/request/_baserequest.py", line 305, in _request_wrapper
+    code, payload = await self.do_request(
+                    ^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "/Users/Marco/Documents/programming/Jarvis/path/to/venv/lib/python3.14/site-packages/telegram/request/_httpxrequest.py", line 303, in do_request
+    raise NetworkError(f"httpx.{err.__class__.__name__}: {err}") from err
+telegram.error.NetworkError: httpx.RemoteProtocolError: Server disconnected without sending a response.
+2026-06-06 14:15:03,324 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:15:13,358 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:15:23,383 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:15:33,428 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:15:43,463 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:15:53,498 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:16:03,528 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:16:10,072 [INFO] web_interface: Frontend event: speech_voices_available | Alex (en-US), Alice (it-IT), Alva (sv-SE), Amelie (fr-CA), Anna (de-DE), Carmit (he-IL), Damayanti (id-ID), Daniel (en-GB), Diego (es-AR), Ellen (nl-BE), Fiona (en-SCOTLAND), Fred (en-US), Ioana (ro-R
+2026-06-06 14:16:10,081 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 14:16:10,083 [INFO] web_interface: Frontend event: ui_loaded | speech-recognition-supported
+2026-06-06 14:16:11,648 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 14:16:11,655 [INFO] web_interface: Frontend event: ui_loaded | speech-recognition-supported
+2026-06-06 14:16:11,699 [INFO] web_interface: Frontend event: speech_voices_available | Alex (en-US), Alice (it-IT), Alva (sv-SE), Amelie (fr-CA), Anna (de-DE), Carmit (he-IL), Damayanti (id-ID), Daniel (en-GB), Diego (es-AR), Ellen (nl-BE), Fiona (en-SCOTLAND), Fred (en-US), Ioana (ro-R
+2026-06-06 14:16:13,568 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:16:13,884 [INFO] web_interface: Frontend event: voice_button_click | recognition-ready
+2026-06-06 14:16:13,886 [INFO] web_interface: Frontend event: voice_start_requested
+2026-06-06 14:16:13,889 [INFO] web_interface: Frontend event: voice_error | not-allowed
+2026-06-06 14:16:13,894 [INFO] web_interface: Frontend event: voice_end | without-result
+2026-06-06 14:16:16,203 [INFO] web_interface: Frontend event: mode_change | chat
+2026-06-06 14:16:23,596 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:16:25,737 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-06-06 14:16:26,040 [INFO] web_interface: Chat executed: Antworte auf Deutsch. Antworte nicht auf Italienis
+2026-06-06 14:16:33,629 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:16:43,676 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:16:53,711 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:17:03,746 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:17:13,781 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:17:23,816 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:17:33,851 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:17:43,887 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:17:53,925 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:18:03,959 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:18:13,993 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:18:24,030 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:18:34,063 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:18:44,099 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:18:54,134 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:19:04,168 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:19:14,204 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:19:24,240 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:19:34,266 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:19:44,292 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:19:54,346 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:20:04,381 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:20:14,417 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:20:24,450 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:20:34,475 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:20:44,521 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:20:54,550 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:21:04,594 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:21:14,629 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:21:24,663 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:21:34,690 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:21:44,733 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:21:54,768 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:22:04,812 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:22:15,059 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:22:25,385 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:22:35,421 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:22:45,456 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:22:55,495 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:23:05,529 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:23:15,563 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:23:25,598 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:23:35,633 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:23:45,668 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:23:55,736 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:24:05,842 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:24:15,868 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:24:25,912 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:24:27,502 [INFO] projector_tool: Turning on projector...
+2026-06-06 14:24:27,502 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 14:24:27,502 [INFO] web_interface: Chat executed: Antworte auf Deutsch. Antworte nicht auf Italienis
+2026-06-06 14:24:35,949 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:24:45,985 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:24:56,017 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:25:06,052 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:25:16,088 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:25:17,938 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-06-06 14:25:17,941 [INFO] web_interface: Chat executed: Antworte auf Deutsch. Antworte nicht auf Italienis
+2026-06-06 14:25:26,113 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:25:36,158 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:25:46,193 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:25:56,228 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:26:06,267 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:26:16,404 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:26:26,429 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:26:36,472 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:26:46,508 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:26:56,747 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:27:06,783 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:27:16,818 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:27:26,849 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:27:36,873 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:27:46,926 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:27:56,961 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:28:06,994 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:28:17,030 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:28:27,169 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:28:37,203 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:28:47,227 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:28:57,273 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:29:07,308 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:29:17,343 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:29:27,380 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:29:37,416 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:29:47,557 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:29:57,696 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:30:07,721 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:30:17,753 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:30:27,789 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:30:37,815 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:30:47,848 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:30:57,875 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:31:07,898 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:31:17,930 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:31:27,956 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:31:38,054 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:31:48,098 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:31:58,225 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:32:08,260 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:32:18,296 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:32:28,331 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:32:38,369 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:32:48,404 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:32:58,453 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:33:08,509 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:33:18,609 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:33:28,645 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:33:38,674 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:33:48,718 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:33:58,747 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:34:08,774 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:34:18,824 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:34:28,860 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:34:38,894 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:34:49,030 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:34:59,065 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:35:09,097 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:35:19,135 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:35:29,161 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:35:39,206 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:35:49,241 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:35:57,874 [INFO] web_interface: Frontend event: speech_voices_available | Alex (en-US), Alice (it-IT), Alva (sv-SE), Amelie (fr-CA), Anna (de-DE), Carmit (he-IL), Damayanti (id-ID), Daniel (en-GB), Diego (es-AR), Ellen (nl-BE), Fiona (en-SCOTLAND), Fred (en-US), Ioana (ro-R
+2026-06-06 14:35:57,897 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 14:35:57,940 [INFO] web_interface: Frontend event: ui_loaded | speech-recognition-supported
+2026-06-06 14:35:59,278 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:36:03,714 [INFO] web_interface: Frontend event: mode_change | chat
+2026-06-06 14:36:05,394 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 14:36:09,303 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:36:14,100 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 14:36:14,104 [INFO] web_interface: Frontend event: ui_loaded | speech-recognition-supported
+2026-06-06 14:36:14,114 [INFO] web_interface: Frontend event: speech_voices_available | Alex (en-US), Alice (it-IT), Alva (sv-SE), Amelie (fr-CA), Anna (de-DE), Carmit (he-IL), Damayanti (id-ID), Daniel (en-GB), Diego (es-AR), Ellen (nl-BE), Fiona (en-SCOTLAND), Fred (en-US), Ioana (ro-R
+2026-06-06 14:36:15,416 [INFO] web_interface: Frontend event: mode_change | chat
+2026-06-06 14:36:19,347 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:36:29,382 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:36:30,183 [INFO] projector_tool: Turning on projector...
+2026-06-06 14:36:30,183 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 14:36:30,184 [INFO] web_interface: Chat executed: Antworte auf Deutsch. Antworte nicht auf Italienis
+2026-06-06 14:36:39,420 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:36:46,068 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 14:36:49,453 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:36:50,584 [INFO] projector_tool: Turning on projector...
+2026-06-06 14:36:50,584 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 14:36:52,099 [INFO] projector_tool: Turning on projector...
+2026-06-06 14:36:52,099 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 14:36:54,834 [INFO] projector_tool: Turning off projector...
+2026-06-06 14:36:55,650 [INFO] projector_tool: Turning on projector...
+2026-06-06 14:36:55,650 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 14:36:55,817 [INFO] projector_tool: Turning on projector...
+2026-06-06 14:36:55,818 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 14:36:56,017 [INFO] projector_tool: Turning on projector...
+2026-06-06 14:36:56,017 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 14:36:57,886 [INFO] projector_tool: Projector mode set to: screen_mirror
+2026-06-06 14:36:59,169 [INFO] projector_tool: Projector mode set to: teacher
+2026-06-06 14:36:59,488 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:36:59,953 [INFO] projector_tool: Projector mode set to: teacher
+2026-06-06 14:37:00,120 [INFO] projector_tool: Projector mode set to: teacher
+2026-06-06 14:37:00,623 [INFO] projector_tool: Projector mode set to: screen_mirror
+2026-06-06 14:37:01,789 [INFO] projector_tool: Brightness set to: 98%
+2026-06-06 14:37:01,805 [INFO] projector_tool: Brightness set to: 97%
+2026-06-06 14:37:01,820 [INFO] projector_tool: Brightness set to: 95%
+2026-06-06 14:37:01,841 [INFO] projector_tool: Brightness set to: 93%
+2026-06-06 14:37:01,857 [INFO] projector_tool: Brightness set to: 91%
+2026-06-06 14:37:01,874 [INFO] projector_tool: Brightness set to: 89%
+2026-06-06 14:37:01,907 [INFO] projector_tool: Brightness set to: 88%
+2026-06-06 14:37:01,912 [INFO] projector_tool: Brightness set to: 86%
+2026-06-06 14:37:01,924 [INFO] projector_tool: Brightness set to: 85%
+2026-06-06 14:37:01,939 [INFO] projector_tool: Brightness set to: 84%
+2026-06-06 14:37:01,955 [INFO] projector_tool: Brightness set to: 83%
+2026-06-06 14:37:01,972 [INFO] projector_tool: Brightness set to: 81%
+2026-06-06 14:37:01,989 [INFO] projector_tool: Brightness set to: 80%
+2026-06-06 14:37:02,006 [INFO] projector_tool: Brightness set to: 79%
+2026-06-06 14:37:02,022 [INFO] projector_tool: Brightness set to: 78%
+2026-06-06 14:37:02,039 [INFO] projector_tool: Brightness set to: 77%
+2026-06-06 14:37:02,056 [INFO] projector_tool: Brightness set to: 76%
+2026-06-06 14:37:02,073 [INFO] projector_tool: Brightness set to: 75%
+2026-06-06 14:37:02,090 [INFO] projector_tool: Brightness set to: 74%
+2026-06-06 14:37:02,107 [INFO] projector_tool: Brightness set to: 73%
+2026-06-06 14:37:02,124 [INFO] projector_tool: Brightness set to: 71%
+2026-06-06 14:37:02,154 [INFO] projector_tool: Brightness set to: 70%
+2026-06-06 14:37:02,170 [INFO] projector_tool: Brightness set to: 69%
+2026-06-06 14:37:02,190 [INFO] projector_tool: Brightness set to: 68%
+2026-06-06 14:37:02,206 [INFO] projector_tool: Brightness set to: 67%
+2026-06-06 14:37:02,237 [INFO] projector_tool: Brightness set to: 66%
+2026-06-06 14:37:02,254 [INFO] projector_tool: Brightness set to: 65%
+2026-06-06 14:37:02,288 [INFO] projector_tool: Brightness set to: 64%
+2026-06-06 14:37:02,321 [INFO] projector_tool: Brightness set to: 63%
+2026-06-06 14:37:02,354 [INFO] projector_tool: Brightness set to: 62%
+2026-06-06 14:37:02,388 [INFO] projector_tool: Brightness set to: 61%
+2026-06-06 14:37:02,437 [INFO] projector_tool: Brightness set to: 60%
+2026-06-06 14:37:02,487 [INFO] projector_tool: Brightness set to: 59%
+2026-06-06 14:37:02,520 [INFO] projector_tool: Brightness set to: 58%
+2026-06-06 14:37:02,554 [INFO] projector_tool: Brightness set to: 57%
+2026-06-06 14:37:02,571 [INFO] projector_tool: Brightness set to: 56%
+2026-06-06 14:37:02,604 [INFO] projector_tool: Brightness set to: 55%
+2026-06-06 14:37:02,638 [INFO] projector_tool: Brightness set to: 54%
+2026-06-06 14:37:02,654 [INFO] projector_tool: Brightness set to: 53%
+2026-06-06 14:37:02,674 [INFO] projector_tool: Brightness set to: 52%
+2026-06-06 14:37:02,689 [INFO] projector_tool: Brightness set to: 51%
+2026-06-06 14:37:02,706 [INFO] projector_tool: Brightness set to: 50%
+2026-06-06 14:37:02,723 [INFO] projector_tool: Brightness set to: 49%
+2026-06-06 14:37:02,740 [INFO] projector_tool: Brightness set to: 48%
+2026-06-06 14:37:02,756 [INFO] projector_tool: Brightness set to: 46%
+2026-06-06 14:37:02,773 [INFO] projector_tool: Brightness set to: 45%
+2026-06-06 14:37:02,790 [INFO] projector_tool: Brightness set to: 43%
+2026-06-06 14:37:02,807 [INFO] projector_tool: Brightness set to: 42%
+2026-06-06 14:37:02,824 [INFO] projector_tool: Brightness set to: 40%
+2026-06-06 14:37:02,840 [INFO] projector_tool: Brightness set to: 38%
+2026-06-06 14:37:02,856 [INFO] projector_tool: Brightness set to: 36%
+2026-06-06 14:37:02,873 [INFO] projector_tool: Brightness set to: 34%
+2026-06-06 14:37:02,891 [INFO] projector_tool: Brightness set to: 32%
+2026-06-06 14:37:02,907 [INFO] projector_tool: Brightness set to: 31%
+2026-06-06 14:37:02,926 [INFO] projector_tool: Brightness set to: 29%
+2026-06-06 14:37:02,943 [INFO] projector_tool: Brightness set to: 28%
+2026-06-06 14:37:02,959 [INFO] projector_tool: Brightness set to: 27%
+2026-06-06 14:37:02,974 [INFO] projector_tool: Brightness set to: 26%
+2026-06-06 14:37:02,990 [INFO] projector_tool: Brightness set to: 24%
+2026-06-06 14:37:03,006 [INFO] projector_tool: Brightness set to: 23%
+2026-06-06 14:37:03,023 [INFO] projector_tool: Brightness set to: 22%
+2026-06-06 14:37:03,040 [INFO] projector_tool: Brightness set to: 21%
+2026-06-06 14:37:03,056 [INFO] projector_tool: Brightness set to: 20%
+2026-06-06 14:37:03,074 [INFO] projector_tool: Brightness set to: 19%
+2026-06-06 14:37:03,090 [INFO] projector_tool: Brightness set to: 18%
+2026-06-06 14:37:03,106 [INFO] projector_tool: Brightness set to: 17%
+2026-06-06 14:37:03,124 [INFO] projector_tool: Brightness set to: 16%
+2026-06-06 14:37:03,155 [INFO] projector_tool: Brightness set to: 15%
+2026-06-06 14:37:03,171 [INFO] projector_tool: Brightness set to: 14%
+2026-06-06 14:37:03,205 [INFO] projector_tool: Brightness set to: 13%
+2026-06-06 14:37:03,239 [INFO] projector_tool: Brightness set to: 12%
+2026-06-06 14:37:03,289 [INFO] projector_tool: Brightness set to: 11%
+2026-06-06 14:37:03,320 [INFO] projector_tool: Brightness set to: 10%
+2026-06-06 14:37:03,472 [INFO] projector_tool: Brightness set to: 9%
+2026-06-06 14:37:03,689 [INFO] projector_tool: Brightness set to: 8%
+2026-06-06 14:37:03,721 [INFO] projector_tool: Brightness set to: 7%
+2026-06-06 14:37:03,788 [INFO] projector_tool: Brightness set to: 6%
+2026-06-06 14:37:04,273 [INFO] projector_tool: Brightness set to: 5%
+2026-06-06 14:37:06,258 [INFO] projector_tool: Brightness set to: 100%
+2026-06-06 14:37:08,027 [INFO] projector_tool: Contrast set to: 52%
+2026-06-06 14:37:08,042 [INFO] projector_tool: Contrast set to: 53%
+2026-06-06 14:37:08,057 [INFO] projector_tool: Contrast set to: 55%
+2026-06-06 14:37:08,079 [INFO] projector_tool: Contrast set to: 58%
+2026-06-06 14:37:08,095 [INFO] projector_tool: Contrast set to: 60%
+2026-06-06 14:37:08,110 [INFO] projector_tool: Contrast set to: 62%
+2026-06-06 14:37:08,126 [INFO] projector_tool: Contrast set to: 65%
+2026-06-06 14:37:08,143 [INFO] projector_tool: Contrast set to: 67%
+2026-06-06 14:37:08,160 [INFO] projector_tool: Contrast set to: 69%
+2026-06-06 14:37:08,177 [INFO] projector_tool: Contrast set to: 71%
+2026-06-06 14:37:08,194 [INFO] projector_tool: Contrast set to: 73%
+2026-06-06 14:37:08,210 [INFO] projector_tool: Contrast set to: 76%
+2026-06-06 14:37:08,227 [INFO] projector_tool: Contrast set to: 78%
+2026-06-06 14:37:08,243 [INFO] projector_tool: Contrast set to: 80%
+2026-06-06 14:37:08,260 [INFO] projector_tool: Contrast set to: 82%
+2026-06-06 14:37:08,276 [INFO] projector_tool: Contrast set to: 84%
+2026-06-06 14:37:08,293 [INFO] projector_tool: Contrast set to: 86%
+2026-06-06 14:37:08,310 [INFO] projector_tool: Contrast set to: 88%
+2026-06-06 14:37:08,326 [INFO] projector_tool: Contrast set to: 90%
+2026-06-06 14:37:08,343 [INFO] projector_tool: Contrast set to: 92%
+2026-06-06 14:37:08,359 [INFO] projector_tool: Contrast set to: 94%
+2026-06-06 14:37:08,376 [INFO] projector_tool: Contrast set to: 96%
+2026-06-06 14:37:08,392 [INFO] projector_tool: Contrast set to: 97%
+2026-06-06 14:37:08,409 [INFO] projector_tool: Contrast set to: 98%
+2026-06-06 14:37:08,427 [INFO] projector_tool: Contrast set to: 99%
+2026-06-06 14:37:08,443 [INFO] projector_tool: Contrast set to: 100%
+2026-06-06 14:37:08,725 [INFO] projector_tool: Contrast set to: 99%
+2026-06-06 14:37:08,742 [INFO] projector_tool: Contrast set to: 97%
+2026-06-06 14:37:08,757 [INFO] projector_tool: Contrast set to: 95%
+2026-06-06 14:37:08,777 [INFO] projector_tool: Contrast set to: 90%
+2026-06-06 14:37:08,793 [INFO] projector_tool: Contrast set to: 85%
+2026-06-06 14:37:08,810 [INFO] projector_tool: Contrast set to: 78%
+2026-06-06 14:37:08,827 [INFO] projector_tool: Contrast set to: 71%
+2026-06-06 14:37:08,843 [INFO] projector_tool: Contrast set to: 62%
+2026-06-06 14:37:08,860 [INFO] projector_tool: Contrast set to: 52%
+2026-06-06 14:37:08,877 [INFO] projector_tool: Contrast set to: 42%
+2026-06-06 14:37:08,893 [INFO] projector_tool: Contrast set to: 32%
+2026-06-06 14:37:08,910 [INFO] projector_tool: Contrast set to: 23%
+2026-06-06 14:37:08,926 [INFO] projector_tool: Contrast set to: 14%
+2026-06-06 14:37:08,943 [INFO] projector_tool: Contrast set to: 4%
+2026-06-06 14:37:08,960 [INFO] projector_tool: Contrast set to: 0%
+2026-06-06 14:37:09,506 [INFO] projector_tool: Contrast set to: 4%
+2026-06-06 14:37:09,524 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:37:09,526 [INFO] projector_tool: Contrast set to: 8%
+2026-06-06 14:37:09,544 [INFO] projector_tool: Contrast set to: 12%
+2026-06-06 14:37:09,561 [INFO] projector_tool: Contrast set to: 16%
+2026-06-06 14:37:09,577 [INFO] projector_tool: Contrast set to: 21%
+2026-06-06 14:37:09,594 [INFO] projector_tool: Contrast set to: 25%
+2026-06-06 14:37:09,610 [INFO] projector_tool: Contrast set to: 30%
+2026-06-06 14:37:09,627 [INFO] projector_tool: Contrast set to: 35%
+2026-06-06 14:37:09,643 [INFO] projector_tool: Contrast set to: 40%
+2026-06-06 14:37:09,660 [INFO] projector_tool: Contrast set to: 45%
+2026-06-06 14:37:09,676 [INFO] projector_tool: Contrast set to: 50%
+2026-06-06 14:37:09,693 [INFO] projector_tool: Contrast set to: 55%
+2026-06-06 14:37:09,710 [INFO] projector_tool: Contrast set to: 59%
+2026-06-06 14:37:09,727 [INFO] projector_tool: Contrast set to: 63%
+2026-06-06 14:37:09,743 [INFO] projector_tool: Contrast set to: 66%
+2026-06-06 14:37:09,760 [INFO] projector_tool: Contrast set to: 68%
+2026-06-06 14:37:09,776 [INFO] projector_tool: Contrast set to: 71%
+2026-06-06 14:37:09,793 [INFO] projector_tool: Contrast set to: 73%
+2026-06-06 14:37:09,809 [INFO] projector_tool: Contrast set to: 75%
+2026-06-06 14:37:09,827 [INFO] projector_tool: Contrast set to: 77%
+2026-06-06 14:37:09,844 [INFO] projector_tool: Contrast set to: 78%
+2026-06-06 14:37:09,861 [INFO] projector_tool: Contrast set to: 79%
+2026-06-06 14:37:09,877 [INFO] projector_tool: Contrast set to: 80%
+2026-06-06 14:37:09,894 [INFO] projector_tool: Contrast set to: 82%
+2026-06-06 14:37:09,910 [INFO] projector_tool: Contrast set to: 83%
+2026-06-06 14:37:09,927 [INFO] projector_tool: Contrast set to: 85%
+2026-06-06 14:37:09,944 [INFO] projector_tool: Contrast set to: 87%
+2026-06-06 14:37:09,960 [INFO] projector_tool: Contrast set to: 89%
+2026-06-06 14:37:09,976 [INFO] projector_tool: Contrast set to: 92%
+2026-06-06 14:37:09,993 [INFO] projector_tool: Contrast set to: 94%
+2026-06-06 14:37:10,010 [INFO] projector_tool: Contrast set to: 95%
+2026-06-06 14:37:10,027 [INFO] projector_tool: Contrast set to: 96%
+2026-06-06 14:37:10,043 [INFO] projector_tool: Contrast set to: 97%
+2026-06-06 14:37:10,491 [INFO] projector_tool: Contrast set to: 96%
+2026-06-06 14:37:10,542 [INFO] projector_tool: Contrast set to: 95%
+2026-06-06 14:37:10,573 [INFO] projector_tool: Contrast set to: 94%
+2026-06-06 14:37:10,591 [INFO] projector_tool: Contrast set to: 93%
+2026-06-06 14:37:10,612 [INFO] projector_tool: Contrast set to: 92%
+2026-06-06 14:37:10,628 [INFO] projector_tool: Contrast set to: 91%
+2026-06-06 14:37:10,645 [INFO] projector_tool: Contrast set to: 89%
+2026-06-06 14:37:10,660 [INFO] projector_tool: Contrast set to: 86%
+2026-06-06 14:37:10,677 [INFO] projector_tool: Contrast set to: 83%
+2026-06-06 14:37:10,694 [INFO] projector_tool: Contrast set to: 80%
+2026-06-06 14:37:10,711 [INFO] projector_tool: Contrast set to: 76%
+2026-06-06 14:37:10,727 [INFO] projector_tool: Contrast set to: 73%
+2026-06-06 14:37:10,744 [INFO] projector_tool: Contrast set to: 70%
+2026-06-06 14:37:10,760 [INFO] projector_tool: Contrast set to: 67%
+2026-06-06 14:37:10,777 [INFO] projector_tool: Contrast set to: 65%
+2026-06-06 14:37:10,794 [INFO] projector_tool: Contrast set to: 63%
+2026-06-06 14:37:10,811 [INFO] projector_tool: Contrast set to: 62%
+2026-06-06 14:37:10,827 [INFO] projector_tool: Contrast set to: 61%
+2026-06-06 14:37:10,859 [INFO] projector_tool: Contrast set to: 60%
+2026-06-06 14:37:10,960 [INFO] projector_tool: Contrast set to: 59%
+2026-06-06 14:37:11,024 [INFO] projector_tool: Contrast set to: 58%
+2026-06-06 14:37:11,059 [INFO] projector_tool: Contrast set to: 57%
+2026-06-06 14:37:11,142 [INFO] projector_tool: Contrast set to: 56%
+2026-06-06 14:37:19,663 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:37:29,696 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:37:39,735 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:37:49,872 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:37:51,532 [INFO] projector_tool: Added visualization object: shape_1780749471527
+2026-06-06 14:37:56,570 [INFO] projector_tool: Projector mode set to: screen_mirror
+2026-06-06 14:37:56,750 [INFO] projector_tool: Projector mode set to: screen_mirror
+2026-06-06 14:38:00,007 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:38:10,145 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:38:20,171 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:38:25,565 [INFO] projector_tool: Visualization cleared
+2026-06-06 14:38:26,982 [INFO] projector_tool: Visualization cleared
+2026-06-06 14:38:30,215 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:38:40,252 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:38:50,286 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:39:00,015 [INFO] projector_tool: Visualization cleared
+2026-06-06 14:39:00,321 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:39:00,483 [INFO] projector_tool: Visualization cleared
+2026-06-06 14:39:00,665 [INFO] projector_tool: Visualization cleared
+2026-06-06 14:39:09,824 [INFO] projector_tool: Added visualization object: shape_1780749549821
+2026-06-06 14:39:10,222 [INFO] projector_tool: Added visualization object: shape_1780749550216
+2026-06-06 14:39:10,357 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:39:20,393 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:39:30,427 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:39:40,464 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:39:50,497 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:40:00,635 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:40:10,772 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:40:20,807 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:40:30,842 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:40:40,881 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:40:51,018 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:41:01,051 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:41:11,077 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:41:21,101 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:41:31,156 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:41:41,192 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:41:51,227 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:42:01,366 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:42:11,505 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:42:21,537 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:42:31,573 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:42:41,608 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:42:51,646 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:43:01,681 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:43:11,714 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:43:21,749 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:43:31,886 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:43:41,923 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:43:51,950 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:43:59,998 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:44:10,034 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:59:31,084 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 14:59:41,119 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:11:57,100 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:12:07,186 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:12:17,476 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:12:27,552 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:12:36,319 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 15:12:36,323 [INFO] web_interface: Frontend event: ui_loaded | speech-recognition-supported
+2026-06-06 15:12:36,325 [INFO] web_interface: Frontend event: speech_voices_available | Alex (en-US), Alice (it-IT), Alva (sv-SE), Amelie (fr-CA), Carmit (he-IL), Damayanti (id-ID), Daniel (en-GB), Diego (es-AR), Ellen (nl-BE), Fiona (en-SCOTLAND), Fred (en-US), Ioana (ro-RO), Joana (pt-
+2026-06-06 15:12:37,741 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:12:47,879 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:12:55,185 [INFO] projector_tool: Turning on projector...
+2026-06-06 15:12:55,186 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 15:12:56,963 [INFO] projector_tool: Turning on projector...
+2026-06-06 15:12:56,963 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 15:12:57,902 [INFO] projector_tool: Turning on projector...
+2026-06-06 15:12:57,902 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 15:12:57,915 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:12:59,132 [INFO] projector_tool: Turning off projector...
+2026-06-06 15:13:01,406 [INFO] projector_tool: Turning on projector...
+2026-06-06 15:13:01,406 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 15:13:02,733 [INFO] projector_tool: Turning off projector...
+2026-06-06 15:13:04,803 [INFO] projector_tool: Turning on projector...
+2026-06-06 15:13:04,803 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 15:13:06,693 [INFO] projector_tool: Turning off projector...
+2026-06-06 15:13:07,214 [INFO] projector_tool: Turning on projector...
+2026-06-06 15:13:07,214 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 15:13:07,949 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:13:09,228 [INFO] projector_tool: Projector mode set to: teacher
+2026-06-06 15:13:14,574 [INFO] projector_tool: Brightness set to: 98%
+2026-06-06 15:13:14,594 [INFO] projector_tool: Brightness set to: 95%
+2026-06-06 15:13:14,615 [INFO] projector_tool: Brightness set to: 91%
+2026-06-06 15:13:14,619 [INFO] projector_tool: Brightness set to: 89%
+2026-06-06 15:13:14,630 [INFO] projector_tool: Brightness set to: 87%
+2026-06-06 15:13:14,646 [INFO] projector_tool: Brightness set to: 84%
+2026-06-06 15:13:14,664 [INFO] projector_tool: Brightness set to: 81%
+2026-06-06 15:13:14,679 [INFO] projector_tool: Brightness set to: 78%
+2026-06-06 15:13:14,697 [INFO] projector_tool: Brightness set to: 75%
+2026-06-06 15:13:14,714 [INFO] projector_tool: Brightness set to: 73%
+2026-06-06 15:13:14,729 [INFO] projector_tool: Brightness set to: 71%
+2026-06-06 15:13:14,746 [INFO] projector_tool: Brightness set to: 69%
+2026-06-06 15:13:14,762 [INFO] projector_tool: Brightness set to: 68%
+2026-06-06 15:13:14,779 [INFO] projector_tool: Brightness set to: 67%
+2026-06-06 15:13:14,795 [INFO] projector_tool: Brightness set to: 66%
+2026-06-06 15:13:14,811 [INFO] projector_tool: Brightness set to: 65%
+2026-06-06 15:13:14,828 [INFO] projector_tool: Brightness set to: 63%
+2026-06-06 15:13:14,845 [INFO] projector_tool: Brightness set to: 62%
+2026-06-06 15:13:14,862 [INFO] projector_tool: Brightness set to: 61%
+2026-06-06 15:13:14,878 [INFO] projector_tool: Brightness set to: 60%
+2026-06-06 15:13:14,895 [INFO] projector_tool: Brightness set to: 58%
+2026-06-06 15:13:14,912 [INFO] projector_tool: Brightness set to: 57%
+2026-06-06 15:13:14,929 [INFO] projector_tool: Brightness set to: 56%
+2026-06-06 15:13:14,945 [INFO] projector_tool: Brightness set to: 55%
+2026-06-06 15:13:14,962 [INFO] projector_tool: Brightness set to: 54%
+2026-06-06 15:13:14,996 [INFO] projector_tool: Brightness set to: 53%
+2026-06-06 15:13:15,097 [INFO] projector_tool: Brightness set to: 54%
+2026-06-06 15:13:15,148 [INFO] projector_tool: Brightness set to: 55%
+2026-06-06 15:13:15,198 [INFO] projector_tool: Brightness set to: 56%
+2026-06-06 15:13:15,265 [INFO] projector_tool: Brightness set to: 57%
+2026-06-06 15:13:15,297 [INFO] projector_tool: Brightness set to: 58%
+2026-06-06 15:13:15,333 [INFO] projector_tool: Brightness set to: 59%
+2026-06-06 15:13:15,348 [INFO] projector_tool: Brightness set to: 60%
+2026-06-06 15:13:15,364 [INFO] projector_tool: Brightness set to: 61%
+2026-06-06 15:13:15,380 [INFO] projector_tool: Brightness set to: 62%
+2026-06-06 15:13:15,397 [INFO] projector_tool: Brightness set to: 63%
+2026-06-06 15:13:15,413 [INFO] projector_tool: Brightness set to: 65%
+2026-06-06 15:13:15,430 [INFO] projector_tool: Brightness set to: 67%
+2026-06-06 15:13:15,446 [INFO] projector_tool: Brightness set to: 69%
+2026-06-06 15:13:15,463 [INFO] projector_tool: Brightness set to: 71%
+2026-06-06 15:13:15,480 [INFO] projector_tool: Brightness set to: 74%
+2026-06-06 15:13:15,497 [INFO] projector_tool: Brightness set to: 77%
+2026-06-06 15:13:15,514 [INFO] projector_tool: Brightness set to: 80%
+2026-06-06 15:13:15,530 [INFO] projector_tool: Brightness set to: 83%
+2026-06-06 15:13:15,547 [INFO] projector_tool: Brightness set to: 86%
+2026-06-06 15:13:15,564 [INFO] projector_tool: Brightness set to: 89%
+2026-06-06 15:13:15,581 [INFO] projector_tool: Brightness set to: 92%
+2026-06-06 15:13:15,598 [INFO] projector_tool: Brightness set to: 95%
+2026-06-06 15:13:15,614 [INFO] projector_tool: Brightness set to: 98%
+2026-06-06 15:13:15,631 [INFO] projector_tool: Brightness set to: 100%
+2026-06-06 15:13:17,138 [INFO] projector_tool: Contrast set to: 53%
+2026-06-06 15:13:17,293 [INFO] projector_tool: Contrast set to: 55%
+2026-06-06 15:13:17,315 [INFO] projector_tool: Contrast set to: 60%
+2026-06-06 15:13:17,331 [INFO] projector_tool: Contrast set to: 70%
+2026-06-06 15:13:17,333 [INFO] projector_tool: Contrast set to: 73%
+2026-06-06 15:13:17,349 [INFO] projector_tool: Contrast set to: 83%
+2026-06-06 15:13:17,365 [INFO] projector_tool: Contrast set to: 96%
+2026-06-06 15:13:17,381 [INFO] projector_tool: Contrast set to: 100%
+2026-06-06 15:13:18,087 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:13:18,105 [INFO] projector_tool: Contrast set to: 99%
+2026-06-06 15:13:18,128 [INFO] projector_tool: Contrast set to: 97%
+2026-06-06 15:13:18,144 [INFO] projector_tool: Contrast set to: 94%
+2026-06-06 15:13:18,160 [INFO] projector_tool: Contrast set to: 92%
+2026-06-06 15:13:18,177 [INFO] projector_tool: Contrast set to: 90%
+2026-06-06 15:13:18,193 [INFO] projector_tool: Contrast set to: 88%
+2026-06-06 15:13:18,211 [INFO] projector_tool: Contrast set to: 86%
+2026-06-06 15:13:18,227 [INFO] projector_tool: Contrast set to: 84%
+2026-06-06 15:13:18,244 [INFO] projector_tool: Contrast set to: 83%
+2026-06-06 15:13:18,261 [INFO] projector_tool: Contrast set to: 81%
+2026-06-06 15:13:18,277 [INFO] projector_tool: Contrast set to: 80%
+2026-06-06 15:13:18,294 [INFO] projector_tool: Contrast set to: 78%
+2026-06-06 15:13:18,311 [INFO] projector_tool: Contrast set to: 77%
+2026-06-06 15:13:18,327 [INFO] projector_tool: Contrast set to: 76%
+2026-06-06 15:13:18,343 [INFO] projector_tool: Contrast set to: 75%
+2026-06-06 15:13:18,361 [INFO] projector_tool: Contrast set to: 73%
+2026-06-06 15:13:18,377 [INFO] projector_tool: Contrast set to: 72%
+2026-06-06 15:13:18,393 [INFO] projector_tool: Contrast set to: 71%
+2026-06-06 15:13:18,411 [INFO] projector_tool: Contrast set to: 70%
+2026-06-06 15:13:18,427 [INFO] projector_tool: Contrast set to: 69%
+2026-06-06 15:13:18,444 [INFO] projector_tool: Contrast set to: 68%
+2026-06-06 15:13:18,472 [INFO] projector_tool: Contrast set to: 67%
+2026-06-06 15:13:18,495 [INFO] projector_tool: Contrast set to: 66%
+2026-06-06 15:13:18,522 [INFO] projector_tool: Contrast set to: 65%
+2026-06-06 15:13:18,556 [INFO] projector_tool: Contrast set to: 64%
+2026-06-06 15:13:18,577 [INFO] projector_tool: Contrast set to: 63%
+2026-06-06 15:13:18,624 [INFO] projector_tool: Contrast set to: 62%
+2026-06-06 15:13:18,656 [INFO] projector_tool: Contrast set to: 61%
+2026-06-06 15:13:18,690 [INFO] projector_tool: Contrast set to: 60%
+2026-06-06 15:13:18,722 [INFO] projector_tool: Contrast set to: 59%
+2026-06-06 15:13:18,791 [INFO] projector_tool: Contrast set to: 58%
+2026-06-06 15:13:18,941 [INFO] projector_tool: Contrast set to: 57%
+2026-06-06 15:13:19,008 [INFO] projector_tool: Contrast set to: 56%
+2026-06-06 15:13:19,073 [INFO] projector_tool: Contrast set to: 55%
+2026-06-06 15:13:19,191 [INFO] projector_tool: Contrast set to: 54%
+2026-06-06 15:13:19,240 [INFO] projector_tool: Contrast set to: 53%
+2026-06-06 15:13:21,382 [INFO] projector_tool: Contrast set to: 52%
+2026-06-06 15:13:21,489 [INFO] projector_tool: Contrast set to: 51%
+2026-06-06 15:13:21,605 [INFO] projector_tool: Contrast set to: 50%
+2026-06-06 15:13:22,211 [INFO] projector_tool: Contrast set to: 51%
+2026-06-06 15:13:28,116 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:13:38,087 [INFO] projector_tool: Added visualization object: shape_1780751618083
+2026-06-06 15:13:38,261 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:13:48,398 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:13:58,536 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:14:06,773 [INFO] projector_tool: Visualization cleared
+2026-06-06 15:14:08,701 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:14:18,810 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:14:28,846 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:14:38,984 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:14:49,122 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:14:59,151 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:15:09,321 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:15:19,432 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:15:29,570 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:15:39,708 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:15:49,743 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:15:59,888 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:16:10,018 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:16:20,050 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:16:30,083 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:16:40,124 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:16:50,260 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:17:00,399 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:17:10,536 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:17:20,674 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:17:30,811 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:17:40,847 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:17:50,881 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:18:01,019 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:18:11,055 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:18:21,090 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:18:31,229 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:18:41,263 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:18:51,402 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:19:01,437 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:19:11,472 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:19:21,506 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:19:31,645 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:19:41,673 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:19:51,818 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:20:01,852 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:20:11,887 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:20:22,025 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:20:32,053 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:20:42,198 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:20:52,336 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:21:02,371 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:21:12,509 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:21:22,544 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:21:32,580 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:21:42,718 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:21:52,856 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:22:02,993 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:22:13,028 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:22:23,166 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:22:33,201 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:22:43,338 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:22:53,476 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:23:03,614 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:23:13,654 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:23:23,787 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:23:33,820 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:23:43,958 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:23:53,995 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:24:04,133 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:24:14,167 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:24:15,002 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 15:24:15,035 [INFO] web_interface: Frontend event: ui_loaded | speech-recognition-supported
+2026-06-06 15:24:15,039 [INFO] web_interface: Frontend event: speech_voices_available | Alex (en-US), Alice (it-IT), Alva (sv-SE), Amelie (fr-CA), Carmit (he-IL), Damayanti (id-ID), Daniel (en-GB), Diego (es-AR), Ellen (nl-BE), Fiona (en-SCOTLAND), Fred (en-US), Ioana (ro-RO), Joana (pt-
+2026-06-06 15:24:18,633 [INFO] web_interface: Frontend event: mode_change | projector
+2026-06-06 15:24:18,702 [INFO] projector_tool: Turning on projector...
+2026-06-06 15:24:18,702 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 15:24:24,214 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:24:31,847 [INFO] web_interface: Frontend event: mode_change | chat
+2026-06-06 15:24:34,269 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:24:35,507 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 15:24:38,446 [INFO] web_interface: Frontend event: mode_change | projector
+2026-06-06 15:24:38,463 [INFO] projector_tool: Turning on projector...
+2026-06-06 15:24:38,464 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 15:24:43,839 [INFO] web_interface: Frontend event: mode_change | chat
+2026-06-06 15:24:44,306 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:24:44,712 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 15:24:46,158 [INFO] web_interface: Frontend event: mode_change | projector
+2026-06-06 15:24:46,169 [INFO] projector_tool: Turning on projector...
+2026-06-06 15:24:46,170 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 15:24:47,140 [INFO] web_interface: Frontend event: mode_change | chat
+2026-06-06 15:24:47,646 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 15:24:49,243 [INFO] web_interface: Frontend event: mode_change | projector
+2026-06-06 15:24:49,249 [INFO] projector_tool: Turning on projector...
+2026-06-06 15:24:49,249 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 15:24:54,335 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:24:54,762 [INFO] projector_tool: Visualization cleared
+2026-06-06 15:25:04,363 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:25:14,445 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:25:24,483 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:25:34,518 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:25:44,551 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:25:50,174 [INFO] projector_tool: Visualization cleared
+2026-06-06 15:25:50,456 [INFO] projector_tool: Visualization cleared
+2026-06-06 15:25:54,624 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:25:54,907 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 15:25:54,922 [INFO] web_interface: Frontend event: ui_loaded | speech-recognition-supported
+2026-06-06 15:25:54,931 [INFO] web_interface: Frontend event: speech_voices_available | Alex (en-US), Alice (it-IT), Alva (sv-SE), Amelie (fr-CA), Carmit (he-IL), Damayanti (id-ID), Daniel (en-GB), Diego (es-AR), Ellen (nl-BE), Fiona (en-SCOTLAND), Fred (en-US), Ioana (ro-RO), Joana (pt-
+2026-06-06 15:25:58,419 [INFO] web_interface: Frontend event: mode_change | projector
+2026-06-06 15:25:58,741 [INFO] projector_tool: Turning on projector...
+2026-06-06 15:25:58,742 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 15:26:04,695 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:26:04,943 [INFO] web_interface: Frontend event: mode_change | chat
+2026-06-06 15:26:05,715 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 15:26:07,336 [INFO] web_interface: Frontend event: mode_change | projector
+2026-06-06 15:26:07,338 [INFO] projector_tool: Turning on projector...
+2026-06-06 15:26:07,338 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 15:26:08,971 [INFO] web_interface: Frontend event: voice_button_click | recognition-ready
+2026-06-06 15:26:08,972 [INFO] web_interface: Frontend event: voice_start_requested
+2026-06-06 15:26:10,692 [INFO] web_interface: Frontend event: voice_start
+2026-06-06 15:26:12,123 [INFO] web_interface: Frontend event: voice_button_click | recognition-ready
+2026-06-06 15:26:12,133 [INFO] web_interface: Frontend event: voice_end | without-result
+2026-06-06 15:26:12,134 [INFO] web_interface: Frontend event: voice_error | aborted
+2026-06-06 15:26:14,740 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:26:15,471 [INFO] web_interface: Frontend event: voice_start_requested
+2026-06-06 15:26:15,472 [INFO] web_interface: Frontend event: voice_button_click | recognition-ready
+2026-06-06 15:26:15,489 [INFO] web_interface: Frontend event: voice_start
+2026-06-06 15:26:24,832 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:26:28,065 [INFO] web_interface: Frontend event: voice_result | Mach eine 3-D Flugzeug vorn
+2026-06-06 15:26:28,072 [INFO] web_interface: Frontend event: speech_synthesis_speak | browser-default
+2026-06-06 15:26:29,152 [INFO] web_interface: Frontend event: voice_end | with-result
+2026-06-06 15:26:34,867 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:26:44,907 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:26:55,038 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:27:05,176 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:27:10,498 [INFO] projector_tool: Visualization cleared
+2026-06-06 15:27:11,302 [INFO] web_interface: Frontend event: mode_change | chat
+2026-06-06 15:27:12,034 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 15:27:13,293 [INFO] web_interface: Frontend event: mode_change | projector
+2026-06-06 15:27:13,333 [INFO] projector_tool: Turning on projector...
+2026-06-06 15:27:13,335 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 15:27:14,447 [INFO] web_interface: Frontend event: mode_change | chat
+2026-06-06 15:27:15,271 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:27:16,033 [INFO] web_interface: Frontend event: ui_loaded | speech-recognition-supported
+2026-06-06 15:27:16,041 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 15:27:16,045 [INFO] web_interface: Frontend event: speech_voices_available | Alex (en-US), Alice (it-IT), Alva (sv-SE), Amelie (fr-CA), Carmit (he-IL), Damayanti (id-ID), Daniel (en-GB), Diego (es-AR), Ellen (nl-BE), Fiona (en-SCOTLAND), Fred (en-US), Ioana (ro-RO), Joana (pt-
+2026-06-06 15:27:19,489 [INFO] web_interface: Frontend event: mode_change | projector
+2026-06-06 15:27:20,308 [INFO] projector_tool: Turning on projector...
+2026-06-06 15:27:20,309 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 15:27:25,299 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:27:33,007 [INFO] projector_tool: Turning on projector...
+2026-06-06 15:27:33,007 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 15:27:35,331 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:27:45,418 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:27:55,484 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:28:05,591 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:28:15,627 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:28:25,662 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:28:35,697 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:28:45,836 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:28:55,974 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:29:06,114 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:29:16,248 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:29:26,283 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:29:36,318 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:29:41,781 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 15:29:41,788 [INFO] web_interface: Frontend event: ui_loaded | speech-recognition-supported
+2026-06-06 15:29:41,789 [INFO] web_interface: Frontend event: speech_voices_available | Alex (en-US), Alice (it-IT), Alva (sv-SE), Amelie (fr-CA), Carmit (he-IL), Damayanti (id-ID), Daniel (en-GB), Diego (es-AR), Ellen (nl-BE), Fiona (en-SCOTLAND), Fred (en-US), Ioana (ro-RO), Joana (pt-
+2026-06-06 15:29:46,343 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:29:56,373 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:30:06,424 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:30:16,459 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:30:26,494 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:30:36,532 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:30:46,596 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:30:56,702 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:31:06,739 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:31:16,876 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:31:26,911 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:31:36,941 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:31:46,973 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:31:57,017 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:32:07,154 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:32:17,183 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:32:27,328 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:32:37,466 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:32:47,505 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:32:57,537 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:33:07,673 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:33:17,708 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:33:27,845 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:33:37,870 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:33:47,916 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:33:57,953 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:34:07,752 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 15:34:07,768 [INFO] web_interface: Frontend event: ui_loaded | speech-recognition-supported
+2026-06-06 15:34:07,853 [INFO] web_interface: Frontend event: speech_voices_available | Alex (en-US), Alice (it-IT), Alva (sv-SE), Amelie (fr-CA), Anna (de-DE), Carmit (he-IL), Damayanti (id-ID), Daniel (en-GB), Diego (es-AR), Ellen (nl-BE), Fiona (en-SCOTLAND), Fred (en-US), Ioana (ro-R
+2026-06-06 15:34:08,088 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:34:12,007 [INFO] web_interface: Frontend event: voice_button_click | recognition-ready
+2026-06-06 15:34:12,021 [INFO] web_interface: Frontend event: voice_start_requested
+2026-06-06 15:34:12,023 [INFO] web_interface: Frontend event: voice_error | not-allowed
+2026-06-06 15:34:12,033 [INFO] web_interface: Frontend event: voice_end | without-result
+2026-06-06 15:34:13,809 [INFO] web_interface: Frontend event: voice_button_click | recognition-ready
+2026-06-06 15:34:13,823 [INFO] web_interface: Frontend event: voice_start_requested
+2026-06-06 15:34:13,826 [INFO] web_interface: Frontend event: voice_error | not-allowed
+2026-06-06 15:34:13,834 [INFO] web_interface: Frontend event: voice_end | without-result
+2026-06-06 15:34:15,895 [INFO] web_interface: Frontend event: voice_button_click | recognition-ready
+2026-06-06 15:34:15,899 [INFO] web_interface: Frontend event: voice_start_requested
+2026-06-06 15:34:15,904 [INFO] web_interface: Frontend event: voice_error | not-allowed
+2026-06-06 15:34:15,914 [INFO] web_interface: Frontend event: voice_end | without-result
+2026-06-06 15:34:16,275 [INFO] web_interface: Frontend event: voice_button_click | recognition-ready
+2026-06-06 15:34:16,291 [INFO] web_interface: Frontend event: voice_start_requested
+2026-06-06 15:34:16,294 [INFO] web_interface: Frontend event: voice_error | not-allowed
+2026-06-06 15:34:16,306 [INFO] web_interface: Frontend event: voice_end | without-result
+2026-06-06 15:34:17,259 [INFO] web_interface: Frontend event: mode_change | chat
+2026-06-06 15:34:18,227 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:34:28,262 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:34:29,160 [INFO] web_interface: Frontend event: mode_change | projector
+2026-06-06 15:34:29,174 [INFO] projector_tool: Turning on projector...
+2026-06-06 15:34:29,174 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 15:34:38,399 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:34:48,437 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:34:58,575 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:35:08,711 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:35:18,849 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:35:28,984 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:35:39,020 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:35:49,055 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:35:59,091 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:35:59,123 [INFO] projector_tool: Visualization cleared
+2026-06-06 15:36:09,229 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:36:14,511 [INFO] web_interface: Frontend event: mode_change | chat
+2026-06-06 15:36:19,264 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:36:29,299 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:36:34,606 [INFO] web_interface: Frontend event: mode_change | projector
+2026-06-06 15:36:34,610 [INFO] projector_tool: Turning on projector...
+2026-06-06 15:36:34,610 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 15:36:36,659 [INFO] projector_tool: Visualization cleared
+2026-06-06 15:36:37,218 [INFO] web_interface: Frontend event: voice_button_click | recognition-ready
+2026-06-06 15:36:37,224 [INFO] web_interface: Frontend event: voice_start_requested
+2026-06-06 15:36:37,228 [INFO] web_interface: Frontend event: voice_error | not-allowed
+2026-06-06 15:36:37,229 [INFO] web_interface: Frontend event: voice_end | without-result
+2026-06-06 15:36:38,092 [INFO] web_interface: Frontend event: voice_button_click | recognition-ready
+2026-06-06 15:36:38,094 [INFO] web_interface: Frontend event: voice_start_requested
+2026-06-06 15:36:38,097 [INFO] web_interface: Frontend event: voice_error | not-allowed
+2026-06-06 15:36:38,099 [INFO] web_interface: Frontend event: voice_end | without-result
+2026-06-06 15:36:38,641 [INFO] web_interface: Frontend event: voice_button_click | recognition-ready
+2026-06-06 15:36:38,644 [INFO] web_interface: Frontend event: voice_start_requested
+2026-06-06 15:36:38,646 [INFO] web_interface: Frontend event: voice_error | not-allowed
+2026-06-06 15:36:38,648 [INFO] web_interface: Frontend event: voice_end | without-result
+2026-06-06 15:36:38,892 [INFO] web_interface: Frontend event: voice_button_click | recognition-ready
+2026-06-06 15:36:38,894 [INFO] web_interface: Frontend event: voice_start_requested
+2026-06-06 15:36:38,895 [INFO] web_interface: Frontend event: voice_error | not-allowed
+2026-06-06 15:36:38,899 [INFO] web_interface: Frontend event: voice_end | without-result
+2026-06-06 15:36:39,437 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:36:40,300 [INFO] web_interface: Frontend event: voice_button_click | recognition-ready
+2026-06-06 15:36:40,303 [INFO] web_interface: Frontend event: voice_start_requested
+2026-06-06 15:36:40,306 [INFO] web_interface: Frontend event: voice_error | not-allowed
+2026-06-06 15:36:40,307 [INFO] web_interface: Frontend event: voice_end | without-result
+2026-06-06 15:36:40,560 [INFO] web_interface: Frontend event: voice_button_click | recognition-ready
+2026-06-06 15:36:40,562 [INFO] web_interface: Frontend event: voice_start_requested
+2026-06-06 15:36:40,564 [INFO] web_interface: Frontend event: voice_error | not-allowed
+2026-06-06 15:36:40,565 [INFO] web_interface: Frontend event: voice_end | without-result
+2026-06-06 15:36:46,998 [INFO] projector_tool: Visualization cleared
+2026-06-06 15:36:49,574 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:36:59,715 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:37:09,853 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:37:19,989 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:37:30,131 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:37:39,008 [INFO] web_interface: Frontend event: voice_button_click | recognition-ready
+2026-06-06 15:37:39,010 [INFO] web_interface: Frontend event: voice_start_requested
+2026-06-06 15:37:39,011 [INFO] web_interface: Frontend event: voice_error | not-allowed
+2026-06-06 15:37:39,013 [INFO] web_interface: Frontend event: voice_end | without-result
+2026-06-06 15:37:40,263 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:37:50,299 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:38:00,436 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:38:02,485 [INFO] projector_tool: Visualization cleared
+2026-06-06 15:38:10,471 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:38:20,609 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:38:30,747 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:38:40,884 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:38:50,919 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:39:01,056 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:39:11,092 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:39:21,232 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:39:31,369 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:39:41,405 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:39:51,440 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:40:01,575 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:40:11,611 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:40:21,645 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:40:31,784 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:40:41,819 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:40:51,956 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:41:02,094 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:41:12,264 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:41:22,370 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:41:32,508 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:41:42,535 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:41:52,682 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:42:02,820 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:42:12,846 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:42:23,126 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:42:33,200 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:42:43,232 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:42:52,420 [INFO] web_interface: Frontend event: mode_change | chat
+2026-06-06 15:42:53,302 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:42:56,770 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 15:42:58,194 [INFO] web_interface: Frontend event: voice_button_click | recognition-ready
+2026-06-06 15:42:58,213 [INFO] web_interface: Frontend event: voice_start_requested
+2026-06-06 15:42:58,222 [INFO] web_interface: Frontend event: voice_error | not-allowed
+2026-06-06 15:42:58,232 [INFO] web_interface: Frontend event: voice_end | without-result
+2026-06-06 15:43:03,333 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:43:13,372 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:43:23,407 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:43:33,448 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:43:43,482 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:43:53,524 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:44:03,582 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:44:13,667 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:44:19,628 [ERROR] web_interface: Calendar error: Apple Calendar query timed out.
+2026-06-06 15:44:23,714 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:44:33,984 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:44:44,305 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:44:54,375 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:45:04,420 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:45:14,515 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:45:24,652 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:45:34,693 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:45:44,768 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:45:54,860 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:46:04,891 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:46:14,923 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:46:25,076 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:46:35,122 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:46:45,240 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:46:55,377 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:47:05,419 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:47:15,759 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:47:25,801 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:47:35,834 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:47:38,925 [INFO] web_interface: Frontend event: voice_button_click | recognition-ready
+2026-06-06 15:47:38,943 [INFO] web_interface: Frontend event: voice_start_requested
+2026-06-06 15:47:38,958 [INFO] web_interface: Frontend event: voice_error | not-allowed
+2026-06-06 15:47:38,971 [INFO] web_interface: Frontend event: voice_end | without-result
+2026-06-06 15:47:39,847 [INFO] web_interface: Frontend event: voice_button_click | recognition-ready
+2026-06-06 15:47:39,861 [INFO] web_interface: Frontend event: voice_start_requested
+2026-06-06 15:47:39,863 [INFO] web_interface: Frontend event: voice_error | not-allowed
+2026-06-06 15:47:39,866 [INFO] web_interface: Frontend event: voice_end | without-result
+2026-06-06 15:47:41,870 [INFO] web_interface: Frontend event: voice_button_click | recognition-ready
+2026-06-06 15:47:41,873 [INFO] web_interface: Frontend event: voice_start_requested
+2026-06-06 15:47:41,915 [INFO] web_interface: Frontend event: voice_error | not-allowed
+2026-06-06 15:47:41,927 [INFO] web_interface: Frontend event: voice_end | without-result
+2026-06-06 15:47:45,881 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:47:56,001 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:48:06,033 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:48:16,171 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:48:26,208 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:48:30,085 [INFO] web_interface: Frontend event: voice_button_click | recognition-ready
+2026-06-06 15:48:30,088 [INFO] web_interface: Frontend event: voice_start_requested
+2026-06-06 15:48:30,098 [INFO] web_interface: Frontend event: voice_error | not-allowed
+2026-06-06 15:48:30,103 [INFO] web_interface: Frontend event: voice_end | without-result
+2026-06-06 15:48:36,354 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:48:46,481 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:48:56,516 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:49:00,141 [INFO] web_interface: Frontend event: speech_voices_available | Alex (en-US), Alice (it-IT), Alva (sv-SE), Amelie (fr-CA), Anna (de-DE), Carmit (he-IL), Damayanti (id-ID), Daniel (en-GB), Diego (es-AR), Ellen (nl-BE), Fiona (en-SCOTLAND), Fred (en-US), Ioana (ro-R
+2026-06-06 15:49:00,158 [INFO] web_interface: Frontend event: mode_change | voice
+2026-06-06 15:49:00,162 [INFO] web_interface: Frontend event: ui_loaded | speech-recognition-supported
+2026-06-06 15:49:05,404 [INFO] web_interface: Frontend event: mode_change | chat
+2026-06-06 15:49:06,654 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:49:15,247 [INFO] web_interface: Frontend event: mode_change | projector
+2026-06-06 15:49:15,251 [INFO] projector_tool: Turning on projector...
+2026-06-06 15:49:15,252 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 15:49:16,792 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:49:26,826 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:49:36,866 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:49:46,902 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:49:57,035 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:50:02,580 [INFO] projector_tool: Visualization cleared
+2026-06-06 15:50:07,069 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:50:17,213 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:50:25,042 [INFO] projector_tool: Visualization cleared
+2026-06-06 15:50:27,248 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:50:37,380 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:50:47,415 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:50:57,451 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:51:07,591 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:51:17,727 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:51:27,769 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:51:33,876 [INFO] projector_tool: Visualization cleared
+2026-06-06 15:51:37,902 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:51:47,935 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:51:54,855 [INFO] projector_tool: Visualization cleared
+2026-06-06 15:51:58,072 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:52:08,101 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:52:18,121 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:52:28,163 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:52:38,197 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:52:48,334 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:52:58,374 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:53:08,506 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:53:18,544 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:53:28,681 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:53:38,713 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:53:48,851 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:53:58,988 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:54:09,024 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:54:19,162 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:54:29,299 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:54:39,334 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:54:49,371 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:54:59,413 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:55:07,970 [INFO] web_interface: Frontend event: mode_change | chat
+2026-06-06 15:55:09,486 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:55:18,412 [INFO] web_interface: Frontend event: mode_change | projector
+2026-06-06 15:55:18,419 [INFO] projector_tool: Turning on projector...
+2026-06-06 15:55:18,419 [INFO] projector_tool: Added teacher message: 📡 Projektor aktiviert
+2026-06-06 15:55:19,556 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:55:21,340 [INFO] projector_tool: Visualization cleared
+2026-06-06 15:55:29,725 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:55:39,750 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:55:42,883 [INFO] projector_tool: Visualization cleared
+2026-06-06 15:55:49,782 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:55:59,816 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:56:09,862 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:56:19,919 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"
+2026-06-06 15:56:30,028 [INFO] httpx: HTTP Request: POST https://api.telegram.org/bot8741193521:AAEZjN4z5aYdw4QCzi19f3Iv9K5gN4-QCc8/getUpdates "HTTP/1.1 200 OK"

@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jarvis - Projektor Steuerung</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-online {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-offline {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 300px 1fr 300px;
+            gap: 20px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .panel h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #007bff;
+            color: #007bff;
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-small {
+            padding: 6px 10px;
+            font-size: 12px;
+            width: auto;
+            margin: 4px 4px 4px 0;
+            display: inline-block;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: inherit;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+        }
+
+        .slider {
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        .slider-value {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        .central-editor {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .editor-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab-btn {
+            padding: 10px 15px;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            color: #007bff;
+            border-bottom-color: #007bff;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .editor-canvas {
+            flex: 1;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            position: relative;
+            min-height: 400px;
+            overflow: auto;
+            cursor: crosshair;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .svg-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .draggable-shape {
+            cursor: move;
+            transition: opacity 0.2s;
+        }
+
+        .draggable-shape:hover {
+            opacity: 0.8;
+        }
+
+        .draggable-shape.selected {
+            stroke: #00ff00;
+            stroke-width: 2;
+            filter: drop-shadow(0 0 5px #00ff00);
+        }
+
+        .objects-list {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            max-height: 200px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .object-item {
+            padding: 8px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            margin-bottom: 6px;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .object-item-actions {
+            display: flex;
+            gap: 4px;
+        }
+
+        .color-picker-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .color-box {
+            width: 40px;
+            height: 40px;
+            border: 2px solid transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .color-box:hover {
+            transform: scale(1.1);
+            border-color: #333;
+        }
+
+        .message-log {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-size: 12px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .message-item {
+            padding: 6px;
+            margin-bottom: 4px;
+            border-radius: 3px;
+            background: white;
+        }
+
+        .message-status {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .message-error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .message-command {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .icon {
+            font-size: 16px;
+            margin-right: 6px;
+        }
+
+        .mode-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .mode-buttons .btn {
+            margin-bottom: 0;
+        }
+
+        .settings-slider {
+            margin: 15px 0;
+        }
+
+        .settings-slider-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+        }
+
+        .command-input-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .command-input-group input {
+            margin-bottom: 0;
+            flex: 1;
+        }
+
+        .command-input-group button {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 1200px) {
+            .layout {
+                grid-template-columns: 250px 1fr 250px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                order: 1;
+            }
+
+            .central-editor {
+                order: 2;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>
+                <span class="icon">🎬</span>
+                Jarvis Projektor Steuerung
+            </h1>
+            <div class="status-badge status-online" id="status-badge">
+                ● Online
+            </div>
+        </header>
+
+        <div class="layout">
+            <!-- Left Panel: Controls -->
+            <div class="panel">
+                <h2>🎮 Steuerung</h2>
+
+                <!-- Power Control -->
+                <div class="control-group">
+                    <label>Projektor</label>
+                    <button class="btn btn-success" id="turn-on-btn">
+                        ✓ Einschalten
+                    </button>
+                    <button class="btn btn-danger" id="turn-off-btn">
+                        ✗ Ausschalten
+                    </button>
+                </div>
+
+                <!-- Mode Selection -->
+                <div class="control-group">
+                    <label>Modus</label>
+                    <div class="mode-buttons">
+                        <button class="btn btn-primary btn-small" data-mode="teacher">
+                            🎓 Lehrer
+                        </button>
+                        <button class="btn btn-primary btn-small" data-mode="screen_mirror">
+                            🖥️ Spiegeln
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Brightness & Contrast -->
+                <div class="control-group">
+                    <div class="settings-slider">
+                        <div class="settings-slider-label">
+                            <span>☀️ Helligkeit</span>
+                            <span id="brightness-value">100%</span>
+                        </div>
+                        <input type="range" id="brightness-slider" min="0" max="100" value="100" class="slider">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="settings-slider">
+                        <div class="settings-slider-label">
+                            <span>⚡ Kontrast</span>
+                            <span id="contrast-value">50%</span>
+                        </div>
+                        <input type="range" id="contrast-slider" min="0" max="100" value="50" class="slider">
+                    </div>
+                </div>
+
+                <!-- Clear -->
+                <div class="control-group">
+                    <button class="btn btn-secondary" id="clear-btn">
+                        🗑️ Alles Löschen
+                    </button>
+                </div>
+
+                <!-- Projector Display Link -->
+                <div class="control-group">
+                    <a href="/projector-screen" target="_blank" style="text-decoration: none;">
+                        <button type="button" class="btn btn-primary">
+                            📺 Vollbildschirm
+                        </button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Center: Editor -->
+            <div class="panel" style="flex: 1; display: flex; flex-direction: column;">
+                <h2>✏️ Editor</h2>
+
+                <div class="editor-tabs">
+                    <button class="tab-btn active" data-tab="shapes">Formen</button>
+                    <button class="tab-btn" data-tab="text">Text</button>
+                    <button class="tab-btn" data-tab="objects">Objekte</button>
+                </div>
+
+                <!-- Shapes Tab -->
+                <div class="tab-content active" data-tab="shapes">
+                    <div class="control-group">
+                        <label>Farbe</label>
+                        <div class="color-picker-grid">
+                            <div class="color-box" style="background: #FF0000;" data-color="#FF0000" title="Rot"></div>
+                            <div class="color-box" style="background: #00FF00;" data-color="#00FF00" title="Grün"></div>
+                            <div class="color-box" style="background: #0000FF;" data-color="#0000FF" title="Blau"></div>
+                            <div class="color-box" style="background: #FFFF00;" data-color="#FFFF00" title="Gelb"></div>
+                            <div class="color-box" style="background: #FF00FF;" data-color="#FF00FF" title="Magenta"></div>
+                            <div class="color-box" style="background: #00FFFF;" data-color="#00FFFF" title="Cyan"></div>
+                            <div class="color-box" style="background: #FFA500;" data-color="#FFA500" title="Orange"></div>
+                            <div class="color-box" style="background: #FFFFFF;" data-color="#FFFFFF" title="Weiß" style="border: 1px solid #ddd;"></div>
+                            <div class="color-box" style="background: #000000;" data-color="#000000" title="Schwarz"></div>
+                            <div class="color-box" style="background: #800080;" data-color="#800080" title="Violett"></div>
+                        </div>
+                        <input type="text" id="custom-color" placeholder="Oder #RRGGBB eingeben" value="#FF0000">
+                    </div>
+
+                    <div class="control-group">
+                        <label>Größe/Parameter</label>
+                        <input type="number" id="size-param" placeholder="Größe (z.B. 10)" value="10" min="1" max="50">
+                    </div>
+
+                    <div class="control-group">
+                        <label>Form</label>
+                        <button class="btn btn-primary btn-small" data-shape="circle">⭕ Kreis</button>
+                        <button class="btn btn-primary btn-small" data-shape="rectangle">▭ Rechteck</button>
+                        <button class="btn btn-primary btn-small" data-shape="triangle">△ Dreieck</button>
+                        <br><br>
+                        <button type="button" class="btn btn-secondary" id="shape-clear-btn">Form zurücksetzen</button>
+                    </div>
+                </div>
+
+                <!-- Text Tab -->
+                <div class="tab-content" data-tab="text">
+                    <div class="control-group">
+                        <label>Lehrer-Nachricht</label>
+                        <textarea id="teacher-message" placeholder="Geben Sie die Nachricht ein..."></textarea>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Nachrichtentyp</label>
+                        <select id="message-type">
+                            <option value="text">💬 Text</option>
+                            <option value="status">✓ Status</option>
+                            <option value="command">⚡ Befehl</option>
+                            <option value="error">✗ Fehler</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <button class="btn btn-success" id="send-message-btn">
+                            📨 Nachricht Senden
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Objects Tab -->
+                <div class="tab-content" data-tab="objects">
+                    <div class="control-group">
+                        <label>Aktuelle Objekte</label>
+                        <div class="objects-list" id="objects-list">
+                            <div style="color: #999; font-size: 12px;">Keine Objekte</div>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <input type="text" id="command-input" placeholder="Befehl eingeben...">
+                        <button class="btn btn-primary" id="execute-command-btn">
+                            ▶ Ausführen
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Status -->
+            <div class="panel">
+                <h2>📊 Status</h2>
+
+                <div class="control-group">
+                    <label>Projektor Status</label>
+                    <div style="font-size: 13px; line-height: 1.8;">
+                        <div>Power: <strong id="status-power">Aus</strong></div>
+                        <div>Modus: <strong id="status-mode">-</strong></div>
+                        <div>Helligkeit: <strong id="status-brightness">-</strong></div>
+                        <div>Kontrast: <strong id="status-contrast">-</strong></div>
+                        <div>Objekte: <strong id="status-objects">0</strong></div>
+                        <div>Nachrichten: <strong id="status-messages">0</strong></div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Ereignisprotokoll</label>
+                    <div class="message-log" id="message-log">
+                        <div class="message-item message-status">System bereit</div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <button class="btn btn-secondary" id="refresh-btn">
+                        🔄 Aktualisieren
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = window.location.origin;
+        let currentColor = '#FF0000';
+        let currentShape = null;
+        let selectedObject = null;
+
+        // ============ UI Functions ============
+
+        function log(message, type = 'status') {
+            const log = document.getElementById('message-log');
+            const item = document.createElement('div');
+            item.className = `message-item message-${type}`;
+            const time = new Date().toLocaleTimeString('de-DE');
+            item.textContent = `[${time}] ${message}`;
+            log.appendChild(item);
+            log.scrollTop = log.scrollHeight;
+
+            // Keep last 20 messages
+            while (log.children.length > 20) {
+                log.removeChild(log.firstChild);
+            }
+        }
+
+        function updateStatus() {
+            fetch(`${API_BASE}/api/projector/state`)
+                .then(r => r.json())
+                .then(state => {
+                    document.getElementById('status-power').textContent =
+                        state.is_powered ? '✓ An' : '✗ Aus';
+                    document.getElementById('status-mode').textContent = state.mode || '-';
+                    document.getElementById('status-brightness').textContent =
+                        state.config?.brightness + '%' || '-';
+                    document.getElementById('status-contrast').textContent =
+                        state.config?.contrast + '%' || '-';
+                    document.getElementById('status-objects').textContent = state.object_count;
+                    document.getElementById('status-messages').textContent = state.message_count;
+                })
+                .catch(e => log(`Fehler beim Abrufen des Status: ${e.message}`, 'error'));
+        }
+
+        // ============ Event Listeners ============
+
+        // Power buttons
+        document.getElementById('turn-on-btn').addEventListener('click', async () => {
+            try {
+                const res = await fetch(`${API_BASE}/api/projector/turn-on`, { method: 'POST' });
+                const data = await res.json();
+                log(data.message || 'Projektor eingeschaltet', 'status');
+                updateStatus();
+            } catch (e) {
+                log(`Fehler: ${e.message}`, 'error');
+            }
+        });
+
+        document.getElementById('turn-off-btn').addEventListener('click', async () => {
+            try {
+                const res = await fetch(`${API_BASE}/api/projector/turn-off`, { method: 'POST' });
+                const data = await res.json();
+                log(data.message || 'Projektor ausgeschaltet', 'status');
+                updateStatus();
+            } catch (e) {
+                log(`Fehler: ${e.message}`, 'error');
+            }
+        });
+
+        // Mode buttons
+        document.querySelectorAll('[data-mode]').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const mode = btn.dataset.mode;
+                try {
+                    const res = await fetch(`${API_BASE}/api/projector/set-mode?mode=${mode}`, { method: 'POST' });
+                    const data = await res.json();
+                    log(`Modus: ${mode}`, 'command');
+                    updateStatus();
+                } catch (e) {
+                    log(`Fehler: ${e.message}`, 'error');
+                }
+            });
+        });
+
+        // Brightness slider
+        document.getElementById('brightness-slider').addEventListener('input', async (e) => {
+            const level = e.target.value;
+            document.getElementById('brightness-value').textContent = level + '%';
+            try {
+                await fetch(`${API_BASE}/api/projector/set-brightness?level=${level}`, { method: 'POST' });
+                log(`Helligkeit: ${level}%`, 'command');
+            } catch (e) {
+                log(`Fehler: ${e.message}`, 'error');
+            }
+        });
+
+        // Contrast slider
+        document.getElementById('contrast-slider').addEventListener('input', async (e) => {
+            const level = e.target.value;
+            document.getElementById('contrast-value').textContent = level + '%';
+            try {
+                await fetch(`${API_BASE}/api/projector/set-contrast?level=${level}`, { method: 'POST' });
+                log(`Kontrast: ${level}%`, 'command');
+            } catch (e) {
+                log(`Fehler: ${e.message}`, 'error');
+            }
+        });
+
+        // Clear button
+        document.getElementById('clear-btn').addEventListener('click', async () => {
+            try {
+                await fetch(`${API_BASE}/api/projector/clear-visualization`, { method: 'POST' });
+                log('Alle Visualisierungen gelöscht', 'status');
+                updateStatus();
+            } catch (e) {
+                log(`Fehler: ${e.message}`, 'error');
+            }
+        });
+
+        // Color picker
+        document.querySelectorAll('.color-box').forEach(box => {
+            box.addEventListener('click', () => {
+                currentColor = box.dataset.color;
+                document.getElementById('custom-color').value = currentColor;
+                log(`Farbe: ${currentColor}`, 'command');
+            });
+        });
+
+        document.getElementById('custom-color').addEventListener('change', (e) => {
+            currentColor = e.target.value;
+            log(`Farbe: ${currentColor}`, 'command');
+        });
+
+        // Shape buttons
+        document.querySelectorAll('[data-shape]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentShape = btn.dataset.shape;
+                log(`Form gewählt: ${currentShape}`, 'command');
+
+                // Add shape to canvas
+                addShape(currentShape);
+            });
+        });
+
+        // Send message button
+        document.getElementById('send-message-btn').addEventListener('click', async () => {
+            const text = document.getElementById('teacher-message').value;
+            const type = document.getElementById('message-type').value;
+
+            if (!text.trim()) {
+                log('Nachricht ist leer', 'error');
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/api/projector/add-teacher-message`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text, type })
+                });
+                const data = await res.json();
+                log(`Nachricht gesendet: ${text}`, 'status');
+                document.getElementById('teacher-message').value = '';
+                updateStatus();
+            } catch (e) {
+                log(`Fehler: ${e.message}`, 'error');
+            }
+        });
+
+        // Tab switching
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabName = btn.dataset.tab;
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelector(`.tab-content[data-tab="${tabName}"]`).classList.add('active');
+            });
+        });
+
+        // Refresh button
+        document.getElementById('refresh-btn').addEventListener('click', updateStatus);
+
+        // Execute command
+        document.getElementById('execute-command-btn').addEventListener('click', async () => {
+            const command = document.getElementById('command-input').value;
+            if (!command.trim()) return;
+
+            try {
+                // Parse command - this is a simplified version
+                // In production, we'd use the same parser as voice commands
+                const cmd = command.toLowerCase();
+
+                log(`Befehl: ${command}`, 'command');
+
+                // Simple keyword matching
+                if (cmd.includes('projektor') && cmd.includes('an')) {
+                    await fetch(`${API_BASE}/api/projector/turn-on`, { method: 'POST' });
+                } else if (cmd.includes('projektor') && cmd.includes('aus')) {
+                    await fetch(`${API_BASE}/api/projector/turn-off`, { method: 'POST' });
+                } else if (cmd.includes('lehrer')) {
+                    await fetch(`${API_BASE}/api/projector/set-mode?mode=teacher`, { method: 'POST' });
+                } else if (cmd.includes('spiegeln') || cmd.includes('mirror')) {
+                    await fetch(`${API_BASE}/api/projector/set-mode?mode=screen_mirror`, { method: 'POST' });
+                } else if (cmd.includes('löschen') || cmd.includes('clear')) {
+                    await fetch(`${API_BASE}/api/projector/clear-visualization`, { method: 'POST' });
+                } else if (cmd.includes('status')) {
+                    updateStatus();
+                    log('Status aktualisiert', 'status');
+                } else {
+                    log('Befehl nicht erkannt. Verfügbar: projektor an/aus, lehrer, spiegeln, löschen, status', 'error');
+                }
+
+                document.getElementById('command-input').value = '';
+                updateStatus();
+            } catch (e) {
+                log(`Fehler: ${e.message}`, 'error');
+            }
+        });
+
+        // ============ Shape Drawing ============
+
+        function addShape(shapeType) {
+            const size = parseInt(document.getElementById('size-param').value) || 10;
+            const color = currentColor;
+
+            // Create random position
+            const x = Math.random() * 80 + 10;
+            const y = Math.random() * 80 + 10;
+
+            let obj = {
+                id: `shape_${Date.now()}`,
+                type: shapeType,
+                x: x,
+                y: y,
+                width: size,
+                height: size,
+                color: color,
+                opacity: 1.0,
+                rotation: 0,
+                properties: {}
+            };
+
+            fetch(`${API_BASE}/api/projector/add-object`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(obj)
+            })
+                .then(r => r.json())
+                .then(data => {
+                    log(`${shapeType} hinzugefügt`, 'command');
+                    updateStatus();
+                })
+                .catch(e => log(`Fehler: ${e.message}`, 'error'));
+        }
+
+        // ============ Initialize ============
+
+        log('🎬 Projektor Steuerung bereit', 'status');
+        updateStatus();
+
+        // Auto-refresh every 2 seconds
+        setInterval(updateStatus, 2000);
+    </script>
+</body>
+</html>

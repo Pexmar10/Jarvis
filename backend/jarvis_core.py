@@ -14,10 +14,13 @@ from audit_logger import AuditLogger
 from user_auth import UserAuthenticator
 from tools_registry import ToolsRegistry
 from codex_bridge import run_codex, CodexError
+from openai_chat import run_openai_chat
 from browser_tool import BrowserTool
 from calendar_tool import AppleCalendarTool, CalendarError, CalendarEvent
 from home_tool import HomeError, HomeTool
 from web_interface import JarvisWebServer
+from projector_tool import ProjectorTool
+from projector_commands import ProjectorCommandHandler
 
 # Validate configuration on startup
 Config.validate()
@@ -43,7 +46,7 @@ class JarvisCore:
         self.authenticator = authenticator
         self.tools_registry = tools_registry
         self.browser_tool = BrowserTool()
-        self.calendar_tool = AppleCalendarTool(timeout_seconds=Config.TOOL_TIMEOUT_DEFAULT)
+        self.calendar_tool = AppleCalendarTool(timeout_seconds=Config.CALENDAR_TIMEOUT_SECONDS)
         self.home_tool = HomeTool(
             provider=Config.HOME_PROVIDER,
             timeout_seconds=Config.HOME_TIMEOUT_SECONDS,
@@ -51,11 +54,42 @@ class JarvisCore:
             home_assistant_token=Config.HOME_ASSISTANT_TOKEN,
             shortcut_name=Config.HOMEKIT_STATUS_SHORTCUT,
         )
+        self.projector_tool = ProjectorTool()
+        self.projector_handler = ProjectorCommandHandler(self.projector_tool)
         self.web_server = JarvisWebServer(port=web_port)
         self.web_server.set_browser_tool(self.browser_tool)
+        self.web_server.set_chat_handler(self._chat_handler())
         self.web_server.set_codex_handler(run_codex)
         self.web_server.set_calendar_tool(self.calendar_tool)
+        self.web_server.set_projector_tool(self.projector_tool)
         logger.info("Jarvis Core initialized")
+
+    def _chat_handler(self):
+        """Return the configured chat handler with local tool routing."""
+        if Config.JARVIS_CHAT_PROVIDER == "openai":
+            logger.info("Using OpenAI API for /api/chat")
+            base_handler = run_openai_chat
+        else:
+            logger.info("Using Codex CLI for /api/chat")
+            base_handler = run_codex
+
+        async def handle_chat(prompt: str, language: str = "de"):
+            request_text = self._extract_user_request(prompt)
+            if await self.projector_handler.is_projector_command(request_text):
+                projector_response = await self._projector_text_response(request_text)
+                if projector_response:
+                    return projector_response
+
+            calendar_period = self._detect_calendar_period(request_text)
+            if calendar_period and self._looks_like_calendar_request(request_text):
+                return await self._calendar_text_response(
+                    calendar_period,
+                    language=self._detect_calendar_language(request_text, language),
+                )
+
+            return await base_handler(prompt)
+
+        return handle_chat
 
     async def handle_start(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
         """Handle /start command."""
@@ -363,6 +397,19 @@ class JarvisCore:
             await update.message.reply_text("Pong!")
             return
 
+        # Check for projector commands
+        if await self.projector_handler.is_projector_command(text):
+            response_msg = await self._projector_text_response(text)
+            if response_msg:
+                self.audit_logger.log_action(
+                    user_id=user_id,
+                    username=username,
+                    action="projector_command",
+                    details={"command": text[:100], "status": "handled"},
+                )
+                await update.message.reply_text(response_msg)
+                return
+
         calendar_period = self._detect_calendar_period(text)
         if calendar_period and self._looks_like_calendar_request(text):
             await self._reply_with_calendar(update, user_id, username, calendar_period)
@@ -610,6 +657,9 @@ class JarvisCore:
                     "/calendar domani",
                     "Che appuntamenti ho domani?",
                     "Che riunioni ho questa settimana?",
+                    "Welche Termine habe ich heute?",
+                    "Was steht morgen in meinem Kalender?",
+                    "Was habe ich heute vor?",
                 ],
                 "notes": [
                     "La prima chiamata puo' richiedere permessi macOS per Calendar/Automation."
@@ -635,26 +685,16 @@ class JarvisCore:
         period: str,
     ):
         try:
-            if period == "today":
-                events = await self.calendar_tool.events_for_today()
-                label = "oggi"
-            elif period == "tomorrow":
-                events = await self.calendar_tool.events_for_tomorrow()
-                label = "domani"
-            elif period == "week":
-                events = await self.calendar_tool.events_for_week()
-                label = "i prossimi 7 giorni"
-            else:
-                await update.message.reply_text("Periodo calendario non riconosciuto.")
-                return
+            language = self._detect_calendar_language(update.message.text or "", "it")
+            result = await self._calendar_text_response(period, language=language)
 
             self.audit_logger.log_action(
                 user_id=user_id,
                 username=username,
                 action="tool_calendar",
-                details={"period": period, "event_count": len(events)},
+                details={"period": period, "status": "success"},
             )
-            await update.message.reply_text(self._format_calendar_events(events, label))
+            await update.message.reply_text(result)
         except CalendarError as e:
             self.audit_logger.log_action(
                 user_id=user_id,
@@ -664,11 +704,34 @@ class JarvisCore:
             )
             await update.message.reply_text(f"Errore Calendar: {e}")
 
+    async def _calendar_text_response(self, period: str, language: str = "it") -> str:
+        if period == "today":
+            events = await self.calendar_tool.events_for_today()
+        elif period == "tomorrow":
+            events = await self.calendar_tool.events_for_tomorrow()
+        elif period == "week":
+            events = await self.calendar_tool.events_for_week()
+        else:
+            raise CalendarError("Periodo calendario non riconosciuto.")
+
+        label = self._calendar_label(period, language)
+        return self._format_calendar_events(events, label, language=language)
+
+    async def _projector_text_response(self, text: str) -> str | None:
+        result = await self.projector_handler.handle_command(text)
+        if not result:
+            return None
+
+        message = result.get("message") or "Projektor Befehl ausgefuehrt"
+        if result.get("status") == "success":
+            return f"Sir, {message}."
+        return f"Sir, {message}"
+
     @staticmethod
     def _detect_calendar_period(text: str) -> str | None:
         normalized = text.lower()
 
-        if any(word in normalized for word in ("domani", "tomorrow")):
+        if any(word in normalized for word in ("domani", "tomorrow", "morgen")):
             return "tomorrow"
 
         if any(
@@ -680,11 +743,21 @@ class JarvisCore:
                 "prossimi 7",
                 "prossimi sette",
                 "week",
+                "woche",
+                "diese woche",
+                "naechste 7",
+                "nachste 7",
+                "nächste 7",
+                "naechsten 7",
+                "nachsten 7",
+                "nächsten 7",
+                "kommende 7",
+                "kommenden 7",
             )
         ):
             return "week"
 
-        if any(word in normalized for word in ("oggi", "today")):
+        if any(word in normalized for word in ("oggi", "today", "heute")):
             return "today"
 
         return None
@@ -692,6 +765,27 @@ class JarvisCore:
     @staticmethod
     def _looks_like_calendar_request(text: str) -> bool:
         normalized = text.lower()
+        agenda_phrases = (
+            "was habe ich heute vor",
+            "was hab ich heute vor",
+            "was habe ich morgen vor",
+            "was hab ich morgen vor",
+            "was habe ich diese woche vor",
+            "was hab ich diese woche vor",
+            "was steht heute an",
+            "was steht morgen an",
+            "was steht diese woche an",
+            "was liegt heute an",
+            "was liegt morgen an",
+            "was liegt diese woche an",
+            "habe ich heute etwas vor",
+            "hab ich heute etwas vor",
+            "habe ich morgen etwas vor",
+            "hab ich morgen etwas vor",
+        )
+        if any(phrase in normalized for phrase in agenda_phrases):
+            return True
+
         return any(
             word in normalized
             for word in (
@@ -699,34 +793,104 @@ class JarvisCore:
                 "agenda",
                 "calendario",
                 "calendar",
+                "kalender",
+                "termine",
+                "termin",
                 "meeting",
                 "riunioni",
                 "eventi",
+                "ereignisse",
             )
         )
 
     @staticmethod
-    def _format_calendar_events(events: list[CalendarEvent], label: str) -> str:
+    def _detect_calendar_language(text: str, fallback: str = "it") -> str:
+        normalized = text.lower()
+        if any(
+            word in normalized
+            for word in (
+                "kalender",
+                "termin",
+                "termine",
+                "heute",
+                "morgen",
+                "woche",
+                "ereignisse",
+            )
+        ):
+            return "de"
+        if any(word in normalized for word in ("today", "tomorrow", "week", "calendar")):
+            return "en"
+        return fallback
+
+    @staticmethod
+    def _calendar_label(period: str, language: str) -> str:
+        labels = {
+            "de": {
+                "today": "heute",
+                "tomorrow": "morgen",
+                "week": "die naechsten 7 Tage",
+            },
+            "en": {
+                "today": "today",
+                "tomorrow": "tomorrow",
+                "week": "the next 7 days",
+            },
+            "it": {
+                "today": "oggi",
+                "tomorrow": "domani",
+                "week": "i prossimi 7 giorni",
+            },
+        }
+        return labels.get(language, labels["it"]).get(period, period)
+
+    @staticmethod
+    def _format_calendar_events(
+        events: list[CalendarEvent],
+        label: str,
+        language: str = "it",
+    ) -> str:
         if not events:
+            if language == "de":
+                return f"Du hast keine Termine fuer {label}."
+            if language == "en":
+                return f"You have no appointments for {label}."
             return f"Non hai appuntamenti per {label}."
 
-        lines = [f"Appuntamenti per {label}:"]
+        if language == "de":
+            lines = [f"Termine fuer {label}:"]
+        elif language == "en":
+            lines = [f"Appointments for {label}:"]
+        else:
+            lines = [f"Appuntamenti per {label}:"]
+
         for event in events[:20]:
-            lines.append(f"- {JarvisCore._format_calendar_event(event)}")
+            lines.append(f"- {JarvisCore._format_calendar_event(event, language=language)}")
 
         if len(events) > 20:
-            lines.append(f"... altri {len(events) - 20} eventi non mostrati.")
+            remaining = len(events) - 20
+            if language == "de":
+                lines.append(f"... {remaining} weitere Termine nicht angezeigt.")
+            elif language == "en":
+                lines.append(f"... {remaining} more events not shown.")
+            else:
+                lines.append(f"... altri {remaining} eventi non mostrati.")
 
         return "\n".join(lines)
 
     @staticmethod
-    def _format_calendar_event(event: CalendarEvent) -> str:
+    def _format_calendar_event(event: CalendarEvent, language: str = "it") -> str:
         title = event.title or "Untitled"
         calendar = event.calendar or "Calendar"
         location = f" @ {event.location}" if event.location else ""
 
         if event.all_day:
-            return f"Tutto il giorno - {title} ({calendar}){location}"
+            all_day = {
+                "de": "Ganztag",
+                "en": "All day",
+                "it": "Tutto il giorno",
+            }.get(language, "Tutto il giorno")
+            return f"{all_day} - {title} ({calendar}){location}"
 
         start = JarvisCore._format_event_time(event.start)
         end = JarvisCore._format_event_time(event.end)
@@ -748,6 +912,16 @@ class JarvisCore:
             return ""
 
         return parsed.astimezone().strftime("%H:%M")
+
+    @staticmethod
+    def _extract_user_request(text: str) -> str:
+        marker = "user request:"
+        normalized = text.lower()
+        marker_index = normalized.rfind(marker)
+        if marker_index == -1:
+            return text
+
+        return text[marker_index + len(marker) :].strip()
 
 
 if __name__ == "__main__":

@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jarvis</title>
-    <link rel="stylesheet" href="/static/style.css?v=7">
+    <link rel="stylesheet" href="/static/style.css?v=33">
 </head>
-<body data-mode="chat">
+<body data-mode="voice">
     <main class="app-shell">
-        <aside class="sidebar" id="sidebar" aria-label="Pannello Jarvis">
+        <aside class="sidebar" id="sidebar" aria-label="Jarvis-Bedienfeld">
             <div class="brand">
                 <div class="brand-mark">J</div>
                 <div>
@@ -17,44 +17,75 @@
                 </div>
             </div>
 
-            <div class="mode-switch" id="mode-switch" role="group" aria-label="Modalita Jarvis">
+            <div class="mode-switch" id="mode-switch" role="group" aria-label="Jarvis-Modus">
                 <button type="button" id="chat-mode-btn" class="mode-btn active">Chat</button>
-                <button type="button" id="voice-mode-btn" class="mode-btn">Voce</button>
+                <button type="button" id="voice-mode-btn" class="mode-btn">Stimme</button>
             </div>
 
             <div class="sidebar-actions">
-                <button type="button" id="new-chat-btn" class="side-btn active">Nuova chat</button>
+                <button type="button" id="new-chat-btn" class="side-btn active">Neuer Chat</button>
+                <button type="button" id="projector-mode-btn" class="side-btn">Projektor</button>
             </div>
 
             <div class="language-panel">
-                <div id="language-label" class="language-label">Lingua</div>
-                <div class="language-switch" id="language-switch" role="group" aria-label="Lingua">
+                <div id="language-label" class="language-label">Sprache</div>
+                <div class="language-switch" id="language-switch" role="group" aria-label="Sprache">
                     <button type="button" class="language-btn" data-language="de">DE</button>
                     <button type="button" class="language-btn" data-language="en">EN</button>
                     <button type="button" class="language-btn" data-language="it">IT</button>
                 </div>
             </div>
 
-            <footer>Jarvis v1.0 · UI v7</footer>
+            <footer>Jarvis v1.0 · UI v24</footer>
         </aside>
 
         <section class="chat-shell" aria-label="Jarvis">
             <div id="voice-view" class="voice-view" aria-live="polite">
                 <div class="voice-core" id="voice-core">
+                    <div class="hud-orbit orbit-one" aria-hidden="true"></div>
+                    <div class="hud-orbit orbit-two" aria-hidden="true"></div>
+                    <div class="hud-orbit orbit-three" aria-hidden="true"></div>
                     <div class="voice-ring ring-one"></div>
                     <div class="voice-ring ring-two"></div>
-                    <button type="button" id="voice-button" class="voice-button" aria-label="Microfono">
-                        <span class="voice-mark">J</span>
+                    <button type="button" id="voice-button" class="voice-button" aria-label="Stimme">
+                        <span class="voice-mark">J.A.R.V.I.S.</span>
                     </button>
                 </div>
-                <div id="voice-status" class="voice-status">Pronto</div>
-                <div id="voice-detail" class="voice-detail">Premi il nucleo e parla dopo il segnale del browser.</div>
+                <div id="voice-status" class="voice-status">Bereit</div>
+                <div id="voice-detail" class="voice-detail">Druecke den Kern und sprich nach der Browser-Abfrage.</div>
+            </div>
+
+            <div id="projector-view" class="projector-view" aria-label="Jarvis Projektor">
+                <div id="projector-stage" class="projector-stage" aria-label="Projektor Arbeitsflaeche"></div>
+                <section id="projector-browser" class="projector-browser" aria-label="Internet Formen Suche">
+                    <div class="projector-browser-bar">
+                        <span class="projector-browser-dot"></span>
+                        <span class="projector-browser-dot"></span>
+                        <span class="projector-browser-dot"></span>
+                        <input id="projector-browser-input" type="text" placeholder="Sketchfab 3D Suche">
+                        <button type="button" id="projector-browser-search">Suchen</button>
+                        <button type="button" id="projector-browser-close" aria-label="Schliessen">X</button>
+                    </div>
+                    <div id="projector-browser-results" class="projector-browser-results"></div>
+                </section>
+                <form id="projector-composer" class="projector-composer">
+                    <input
+                        id="projector-input"
+                        type="text"
+                        placeholder="3D Modell suchen"
+                        autocomplete="off"
+                    >
+                    <button type="button" id="projector-voice-btn" class="projector-action-btn" aria-label="Sprachchat">Mic</button>
+                    <button type="button" id="projector-close-btn" class="projector-action-btn">Chat</button>
+                    <button type="button" id="projector-clear-btn" class="projector-action-btn" aria-label="Loeschen">Clear</button>
+                    <button type="submit" class="projector-send-btn" aria-label="Erstellen">OK</button>
+                </form>
             </div>
 
             <div id="messages" class="messages">
                 <div class="empty-state">
                     <div class="empty-mark">J</div>
-                    <h2>Come posso aiutarti?</h2>
+                    <h2>Wie kann ich helfen?</h2>
                 </div>
             </div>
 
@@ -62,15 +93,16 @@
                 <textarea
                     id="chat-input"
                     rows="1"
-                    placeholder="Scrivi un messaggio a Jarvis"
+                    placeholder="Nachricht an Jarvis"
                     autofocus
                 ></textarea>
-                <button type="submit" id="send-btn" class="send-btn" aria-label="Invia">
+                <button type="submit" id="send-btn" class="send-btn" aria-label="Senden">
                     <span aria-hidden="true">↑</span>
                 </button>
             </form>
         </section>
     </main>
+    <button type="button" id="floating-mode-btn" class="floating-mode-btn" aria-label="Chat">Chat</button>
 
     <script>
         const messages = [];
@@ -93,8 +125,11 @@
                     send: 'Invia',
                     ready: 'Pronto',
                     unsupported: 'Voce non supportata',
-                    loaded: 'UI v7 caricata. Premi Voce e poi il nucleo.',
+                    loaded: 'UI v24 caricata. Premi il nucleo e parla.',
                     voiceIntro: 'Premi il nucleo e parla dopo il segnale del browser.',
+                    wakeListening: 'Pronto',
+                    wakeHeard: 'Buongiorno, Sir.',
+                    micNeedsGesture: 'Il browser richiede un click per attivare il microfono.',
                     speakNow: 'Parla ora.',
                     hearing: 'Ti sento',
                     listeningPhrase: 'Sto ascoltando la frase.',
@@ -140,8 +175,11 @@
                     send: 'Send',
                     ready: 'Ready',
                     unsupported: 'Voice not supported',
-                    loaded: 'UI v7 loaded. Press Voice, then the core.',
+                    loaded: 'UI v24 loaded. Press the core and speak.',
                     voiceIntro: 'Press the core and speak after the browser prompt.',
+                    wakeListening: 'Ready',
+                    wakeHeard: 'Hello, Sir.',
+                    micNeedsGesture: 'The browser needs a click to activate the microphone.',
                     speakNow: 'Speak now.',
                     hearing: 'I hear you',
                     listeningPhrase: 'Listening to the sentence.',
@@ -187,8 +225,11 @@
                     send: 'Senden',
                     ready: 'Bereit',
                     unsupported: 'Sprache nicht unterstützt',
-                    loaded: 'UI v7 geladen. Druecke Stimme und dann den Kern.',
+                    loaded: 'UI v24 geladen. Druecke den Kern und sprich.',
                     voiceIntro: 'Druecke den Kern und sprich nach der Browser-Abfrage.',
+                    wakeListening: 'Bereit',
+                    wakeHeard: 'Hallo, Sir.',
+                    micNeedsGesture: 'Der Browser braucht einen Klick, um das Mikrofon zu aktivieren.',
                     speakNow: 'Sprich jetzt.',
                     hearing: 'Ich hoere dich',
                     listeningPhrase: 'Ich hoere den Satz.',
@@ -219,18 +260,48 @@
                 }
             }
         };
-        let mode = 'chat';
+        let mode = 'voice';
         let currentLanguage = languageConfig[localStorage.getItem('jarvisLanguage')]
             ? localStorage.getItem('jarvisLanguage')
-            : 'it';
+            : 'de';
         let pending = false;
         let listening = false;
         let voiceResultReceived = false;
+        let recognitionPausedForSpeech = false;
+        let availableSpeechVoices = [];
+        let speechVoicesLogged = false;
+        let activeSpeechUtterances = [];
+        const projectorShapes = [];
+        let selectedProjectorShapeId = null;
+        let projectorDragState = null;
+        let projectorResizeState = null;
+        let projectorRotateState = null;
+        let projectorBrowserMode = { action: 'add', replaceId: null };
 
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('chat-mode-btn').addEventListener('click', () => setMode('chat'));
             document.getElementById('voice-mode-btn').addEventListener('click', () => setMode('voice'));
+            document.getElementById('floating-mode-btn').addEventListener('click', toggleMode);
             document.getElementById('new-chat-btn').addEventListener('click', newChat);
+            document.getElementById('projector-mode-btn').addEventListener('click', turnProjectorOn);
+            document.getElementById('projector-close-btn').addEventListener('click', () => setMode('chat'));
+            document.getElementById('projector-voice-btn').addEventListener('click', toggleVoice);
+            document.getElementById('projector-clear-btn').addEventListener('click', clearProjector);
+            document.getElementById('projector-composer').addEventListener('submit', handleProjectorSubmit);
+            document.getElementById('projector-browser-search').addEventListener('click', handleProjectorBrowserSearch);
+            document.getElementById('projector-browser-close').addEventListener('click', closeProjectorBrowser);
+            document.getElementById('projector-browser-input').addEventListener('keydown', (event) => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    handleProjectorBrowserSearch();
+                }
+            });
+            document.querySelectorAll('.projector-tool-btn').forEach((button) => {
+                button.addEventListener('click', () => addProjectorShape(button.dataset.shape, { is3d: true }));
+            });
+            document.addEventListener('pointermove', handleProjectorPointerMove);
+            document.addEventListener('pointerup', endProjectorInteraction);
+            document.addEventListener('keydown', handleProjectorHotkeys);
             document.getElementById('voice-button').addEventListener('click', toggleVoice);
             document.querySelectorAll('.language-btn').forEach((button) => {
                 button.addEventListener('click', () => setLanguage(button.dataset.language, { speak: false }));
@@ -239,10 +310,16 @@
             document.getElementById('chat-input').addEventListener('input', resizeComposer);
             document.getElementById('chat-input').addEventListener('keydown', handleComposerKeydown);
             applyLanguage();
+            setMode(window.location.pathname === '/projector-screen' ? 'projector' : 'voice');
             setVoiceDetail(t('loaded'));
             sendFrontendEvent('ui_loaded', recognition ? 'speech-recognition-supported' : 'speech-recognition-missing');
             renderMessages();
+            refreshSpeechVoices();
         });
+
+        if (window.speechSynthesis) {
+            window.speechSynthesis.onvoiceschanged = refreshSpeechVoices;
+        }
 
         if (recognition) {
             recognition.lang = languageConfig[currentLanguage].speechLang;
@@ -267,16 +344,14 @@
             recognition.onspeechend = () => {
                 setVoiceDetail(t('processingSpeech'));
                 sendFrontendEvent('voice_speech_end');
-                try {
-                    recognition.stop();
-                } catch {
-                    // The recognizer may already be stopped by the browser.
-                }
             };
 
             recognition.onend = () => {
                 listening = false;
                 sendFrontendEvent('voice_end', voiceResultReceived ? 'with-result' : 'without-result');
+                if (recognitionPausedForSpeech) {
+                    return;
+                }
                 if (!pending && mode === 'voice' && !voiceResultReceived) {
                     setVoiceState('idle', t('didNotUnderstand'));
                     setVoiceDetail(t('retryCloser'));
@@ -307,6 +382,7 @@
             recognition.onresult = (event) => {
                 voiceResultReceived = true;
                 const transcript = Array.from(event.results)
+                    .slice(event.resultIndex || 0)
                     .map((result) => result[0]?.transcript || '')
                     .join(' ')
                     .trim();
@@ -314,7 +390,7 @@
                 if (transcript) {
                     setVoiceDetail(t('heard') + transcript);
                     sendFrontendEvent('voice_result', transcript);
-                    if (!handleLanguageVoiceCommand(transcript)) {
+                    if (!handleLocalVoiceCommand(transcript)) {
                         askVoice(transcript);
                     }
                 } else {
@@ -325,7 +401,7 @@
         }
 
         function t(key) {
-            return languageConfig[currentLanguage].labels[key] || languageConfig.it.labels[key] || key;
+            return languageConfig[currentLanguage].labels[key] || languageConfig.de.labels[key] || key;
         }
 
         function applyLanguage() {
@@ -342,6 +418,12 @@
             document.getElementById('chat-input').placeholder = t('inputPlaceholder');
             document.getElementById('send-btn').setAttribute('aria-label', t('send'));
             document.getElementById('voice-button').setAttribute('aria-label', t('voice'));
+            const floatingModeButton = document.getElementById('floating-mode-btn');
+            if (floatingModeButton) {
+                const targetModeLabel = mode === 'voice' ? t('chat') : t('voice');
+                floatingModeButton.textContent = targetModeLabel;
+                floatingModeButton.setAttribute('aria-label', targetModeLabel);
+            }
             document.querySelectorAll('.language-btn').forEach((button) => {
                 button.classList.toggle('active', button.dataset.language === currentLanguage);
             });
@@ -382,10 +464,87 @@
 
         function textForSpeech(value) {
             return String(value ?? '')
-                .replace(/```[\s\S]*?```/g, ' blocco di codice ')
+                .replace(/```[\s\S]*?```/g, ' Codeblock ')
                 .replace(/[#*_`>\[\]()]/g, '')
                 .replace(/\s+/g, ' ')
                 .trim();
+        }
+
+        function refreshSpeechVoices() {
+            if (!window.speechSynthesis) return;
+            availableSpeechVoices = window.speechSynthesis.getVoices();
+            if (!speechVoicesLogged && availableSpeechVoices.length) {
+                speechVoicesLogged = true;
+                sendFrontendEvent(
+                    'speech_voices_available',
+                    availableSpeechVoices.map((voice) => `${voice.name} (${voice.lang})`).join(', ')
+                );
+            }
+        }
+
+        function preferredVoice() {
+            refreshSpeechVoices();
+            const speechLang = languageConfig[currentLanguage].speechLang;
+            const langPrefix = speechLang.split('-')[0].toLowerCase();
+            const matchingVoices = availableSpeechVoices.filter((voice) => {
+                const lang = voice.lang.toLowerCase();
+                return lang === speechLang.toLowerCase() || lang.startsWith(`${langPrefix}-`);
+            });
+            const masculineNames = {
+                de: ['markus', 'yannick', 'jonas', 'thomas', 'marlon', 'klaus', 'stefan', 'martin'],
+                en: ['daniel', 'alex', 'fred', 'tom', 'george', 'arthur', 'oliver'],
+                it: ['luca', 'diego', 'giorgio', 'marco', 'roberto'],
+            }[currentLanguage] || [];
+            const feminineNames = [
+                'anna', 'helena', 'samantha', 'victoria', 'karen', 'moira',
+                'serena', 'alice', 'elsa', 'susan', 'zira', 'petra', 'monica',
+            ];
+            const isMasculine = (voice) => masculineNames.some((candidate) => voice.name.toLowerCase().includes(candidate));
+            const isFeminine = (voice) => feminineNames.some((candidate) => voice.name.toLowerCase().includes(candidate));
+            const masculineVoices = matchingVoices.filter(isMasculine);
+            const neutralVoices = matchingVoices.filter((voice) => !isFeminine(voice));
+            const candidateVoices = masculineVoices.length
+                ? masculineVoices
+                : neutralVoices.length
+                    ? neutralVoices
+                    : [];
+
+            return candidateVoices
+                .map((voice) => {
+                    const name = voice.name.toLowerCase();
+                    const lang = voice.lang.toLowerCase();
+                    let score = 0;
+                    if (lang === speechLang.toLowerCase()) score += 80;
+                    if (lang.startsWith(`${langPrefix}-`)) score += 40;
+                    if (name.includes('google') || name.includes('microsoft') || name.includes('premium')) score += 16;
+                    if (name.includes('enhanced') || name.includes('neural')) score += 14;
+                    if (voice.localService) score += 8;
+                    if (masculineNames.some((candidate) => name.includes(candidate))) score += 120;
+                    if (feminineNames.some((candidate) => name.includes(candidate))) score -= 200;
+                    return { voice, score };
+                })
+                .filter((entry) => entry.score > 0)
+                .sort((a, b) => b.score - a.score)[0]?.voice || null;
+        }
+
+        function speechChunks(value) {
+            const sentences = value.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [value];
+            const chunks = [];
+            let current = '';
+
+            sentences.forEach((sentence) => {
+                const trimmed = sentence.trim();
+                if (!trimmed) return;
+                if ((current + ' ' + trimmed).trim().length > 240 && current) {
+                    chunks.push(current.trim());
+                    current = trimmed;
+                } else {
+                    current = `${current} ${trimmed}`.trim();
+                }
+            });
+
+            if (current) chunks.push(current.trim());
+            return chunks;
         }
 
         function resizeComposer() {
@@ -407,9 +566,28 @@
             document.body.dataset.mode = nextMode;
             document.getElementById('chat-mode-btn').classList.toggle('active', nextMode === 'chat');
             document.getElementById('voice-mode-btn').classList.toggle('active', nextMode === 'voice');
-            document.getElementById('mode-label').textContent = nextMode === 'chat' ? t('chat') : t('voice');
+            document.getElementById('projector-mode-btn').classList.toggle('active', nextMode === 'projector');
+            document.getElementById('mode-label').textContent = nextMode === 'projector'
+                ? 'Projektor'
+                : nextMode === 'chat'
+                    ? t('chat')
+                    : t('voice');
+            const floatingModeButton = document.getElementById('floating-mode-btn');
+            if (floatingModeButton) {
+                const targetModeLabel = nextMode === 'projector'
+                    ? t('chat')
+                    : nextMode === 'voice'
+                        ? t('chat')
+                        : t('voice');
+                floatingModeButton.textContent = targetModeLabel;
+                floatingModeButton.setAttribute('aria-label', targetModeLabel);
+            }
 
-            if (nextMode === 'voice') {
+            if (nextMode === 'projector') {
+                stopListening();
+                window.speechSynthesis.cancel();
+                document.getElementById('projector-input').focus();
+            } else if (nextMode === 'voice') {
                 window.speechSynthesis.cancel();
                 setVoiceState('idle', recognition ? t('ready') : t('unsupported'));
                 setVoiceDetail(recognition
@@ -420,6 +598,15 @@
                 window.speechSynthesis.cancel();
                 document.getElementById('chat-input').focus();
             }
+        }
+
+        function toggleMode() {
+            setMode(mode === 'voice' || mode === 'projector' ? 'chat' : 'voice');
+        }
+
+        function turnProjectorOn() {
+            setMode('projector');
+            fetch('/api/projector/turn-on', { method: 'POST' }).catch(() => {});
         }
 
         function renderMessages() {
@@ -450,7 +637,7 @@
 
                 return `
                     <article class="message user">
-                        <div class="avatar">Tu</div>
+                        <div class="avatar">${currentLanguage === 'it' ? 'Tu' : currentLanguage === 'de' ? 'Du' : 'You'}</div>
                         <div class="bubble">${formatAssistantText(message.content)}</div>
                     </article>
                 `;
@@ -486,6 +673,30 @@
             const prompt = input.value.trim();
             if (!prompt) return;
 
+            if (handleCalendarCreateTextCommand(prompt)) {
+                input.value = '';
+                resizeComposer();
+                return;
+            }
+
+            if (handleCalendarTextCommand(prompt)) {
+                input.value = '';
+                resizeComposer();
+                return;
+            }
+
+            if (handleWebsiteTextCommand(prompt)) {
+                input.value = '';
+                resizeComposer();
+                return;
+            }
+
+            if (handleProjectorTextCommand(prompt)) {
+                input.value = '';
+                resizeComposer();
+                return;
+            }
+
             messages.push({ role: 'user', content: prompt });
             messages.push({ role: 'assistant', content: t('thinking') + '...' });
             input.value = '';
@@ -519,6 +730,370 @@
             });
         }
 
+        // Calendar fetch and render
+        function formatCalendarEvents(data) {
+            if (!data || data.status !== 'success') {
+                return String(data && data.error) || t('generationError');
+            }
+
+            const events = data.events || [];
+            if (!events.length) {
+                if (currentLanguage === 'de') return `Du hast keine Termine fuer diesen Zeitraum.`;
+                if (currentLanguage === 'en') return `You have no appointments for this period.`;
+                return `Non hai appuntamenti per questo periodo.`;
+            }
+
+            const lines = [];
+            const range = data.range || {};
+            const start = range.start ? new Date(range.start).toLocaleString() : '';
+            const end = range.end ? new Date(range.end).toLocaleString() : '';
+            if (currentLanguage === 'de') {
+                lines.push(`Termine (${start} — ${end}):`);
+            } else if (currentLanguage === 'en') {
+                lines.push(`Appointments (${start} — ${end}):`);
+            } else {
+                lines.push(`Appuntamenti (${start} — ${end}):`);
+            }
+
+            events.forEach((ev) => {
+                const title = ev.title || 'Untitled';
+                const cal = ev.calendar || '';
+                const loc = ev.location ? ` @ ${ev.location}` : '';
+                if (ev.all_day) {
+                    const allday = currentLanguage === 'de' ? 'Ganztag' : currentLanguage === 'en' ? 'All day' : 'Tutto il giorno';
+                    lines.push(`- ${allday} - ${title} (${cal})${loc}`);
+                } else {
+                    const start = ev.start ? new Date(ev.start).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'}) : '';
+                    const end = ev.end ? new Date(ev.end).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'}) : '';
+                    if (start && end) {
+                        lines.push(`- ${start}-${end} - ${title} (${cal})${loc}`);
+                    } else if (start) {
+                        lines.push(`- ${start} - ${title} (${cal})${loc}`);
+                    } else {
+                        lines.push(`- ${title} (${cal})${loc}`);
+                    }
+                }
+            });
+
+            return lines.join('\n');
+        }
+
+        function calendarRequestFromCommand(command) {
+            const normalized = normalizeCommandText(command);
+            const mentionsCalendar = /\b(kalender|kallender|calendar|termine|termin|agenda)\b/.test(normalized);
+            const asksRead = /\b(lies|lese|zeig|zeige|sag|sage|was|read|show|tell)\b/.test(normalized);
+            const asksOwnSchedule = /\b(was|zeig|zeige|sag|sage)\b.{0,30}\b(habe|hab|steht|kommt|ansteht|termine|termin)\b/.test(normalized);
+            if (!mentionsCalendar && !asksOwnSchedule) return null;
+
+            const timeRange = calendarTimeRangeFromCommand(normalized);
+            const day = calendarDayFromCommand(normalized);
+            if (timeRange) {
+                const start = new Date(day);
+                start.setHours(timeRange.startHour, timeRange.startMinute, 0, 0);
+                const end = new Date(day);
+                end.setHours(timeRange.endHour, timeRange.endMinute, 0, 0);
+                if (end <= start) end.setDate(end.getDate() + 1);
+                return {
+                    label: calendarRangeLabel(start, end),
+                    url: `/api/calendar/events?start=${encodeURIComponent(toLocalIsoMinute(start))}&end=${encodeURIComponent(toLocalIsoMinute(end))}`,
+                };
+            }
+
+            if (calendarExplicitDayFromCommand(normalized)) {
+                return calendarDayRequest(day);
+            }
+
+            if (/\b(morgen|tomorrow)\b/.test(normalized)) return calendarPeriodRequest('tomorrow');
+            if (/\b(woche|week|7 tage|sieben tage)\b/.test(normalized)) return calendarPeriodRequest('week');
+            if (/\b(heute|today|jetzt)\b/.test(normalized)) return calendarPeriodRequest('today');
+            if (mentionsCalendar && asksRead) return calendarPeriodRequest('today');
+            if (mentionsCalendar && /\b(habe|hab|steht|kommt|ansteht|termine)\b/.test(normalized)) return calendarPeriodRequest('today');
+            return null;
+        }
+
+        function calendarDayRequest(day) {
+            const start = new Date(day);
+            start.setHours(0, 0, 0, 0);
+            const end = new Date(start);
+            end.setDate(end.getDate() + 1);
+            return {
+                label: calendarDayLabel(start),
+                url: `/api/calendar/events?start=${encodeURIComponent(toLocalIsoMinute(start))}&end=${encodeURIComponent(toLocalIsoMinute(end))}`,
+            };
+        }
+
+        function calendarExplicitDayFromCommand(normalized) {
+            return Boolean(
+                calendarDateFromCommand(normalized)
+                || calendarWeekdayIndexFromCommand(normalized) !== -1
+            );
+        }
+
+        function calendarCreateRequestFromCommand(command) {
+            const normalized = normalizeCommandText(command);
+            const createIntent = /\b(trage|trag|erstelle|mach|mache|speicher|speichere|add|create)\b.{0,50}\b(termin|kalender|kallender|calendar|event)\b/.test(normalized)
+                || /\b(termin|event)\b.{0,30}\b(eintragen|eintrag|erstellen|machen|speichern)\b/.test(normalized);
+            if (!createIntent) return null;
+
+            const timeRange = calendarTimeRangeFromCommand(normalized);
+            if (!timeRange) return null;
+
+            const day = calendarDayFromCommand(normalized);
+            const start = new Date(day);
+            start.setHours(timeRange.startHour, timeRange.startMinute, 0, 0);
+            const end = new Date(day);
+            end.setHours(timeRange.endHour, timeRange.endMinute, 0, 0);
+            if (end <= start) end.setDate(end.getDate() + 1);
+
+            const calendar = calendarNameFromCommand(normalized);
+            const title = calendarTitleFromCreateCommand(command);
+            if (!title) return null;
+
+            return {
+                title,
+                calendar,
+                start: toLocalIsoMinute(start),
+                end: toLocalIsoMinute(end),
+                label: `${title} - ${calendarRangeLabel(start, end)} (${calendar})`,
+            };
+        }
+
+        function calendarNameFromCommand(normalized) {
+            if (/\b(family|familie|familienkalender)\b/.test(normalized)) return 'Family';
+            if (/\b(work|arbeit)\b/.test(normalized)) return 'Work';
+            if (/\b(home|zuhause|haus)\b/.test(normalized)) return 'Home';
+            return 'Home';
+        }
+
+        function calendarTitleFromCreateCommand(command) {
+            let title = String(command || '');
+            title = title
+                .replace(/\b(hey\s+)?jarvis\b/gi, '')
+                .replace(/\b(trage|trag|erstelle|mach|mache|speicher|speichere|add|create)\b/gi, '')
+                .replace(/\b(einen|eine|ein|den|die|das|neuen|neue|neuer)\b/gi, '')
+                .replace(/\b(termin|event|kalender|kallender|calendar)\b/gi, '')
+                .replace(/\b(eintragen|eintrag|erstellen|machen|speichern|ein)\b/gi, '')
+                .replace(/\b(heute|morgen|today|tomorrow|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/gi, '')
+                .replace(/\b(von|zwischen)?\s*\d{1,2}(?:[:.]\d{1,2})?\s*(?:uhr)?\s*(?:bis|-|und)\s*\d{1,2}(?:[:.]\d{1,2})?\s*(?:uhr)?\b/gi, '')
+                .replace(/\b(in|im|in den|in dem|auf|zum|zur)\s+(home|family|familie|familienkalender|work|arbeit)\s*(kalender|calendar)?\b/gi, '')
+                .replace(/\s+/g, ' ')
+                .trim()
+                .replace(/[.,!?;:]+$/g, '');
+            return title.slice(0, 120);
+        }
+
+        function calendarPeriodRequest(period) {
+            return {
+                period,
+                label: calendarPromptLabel(period),
+                url: `/api/calendar/${period}`,
+            };
+        }
+
+        function calendarDayFromCommand(normalized) {
+            const explicitDate = calendarDateFromCommand(normalized);
+            if (explicitDate) return explicitDate;
+
+            const date = new Date();
+            date.setHours(0, 0, 0, 0);
+
+            if (/\b(morgen|tomorrow)\b/.test(normalized)) {
+                date.setDate(date.getDate() + 1);
+                return date;
+            }
+
+            const targetIndex = calendarWeekdayIndexFromCommand(normalized);
+            if (targetIndex !== -1) {
+                const todayIndex = date.getDay();
+                let delta = (targetIndex - todayIndex + 7) % 7;
+                if (delta === 0 && /\b(nachste|naechste|next)\b/.test(normalized)) delta = 7;
+                date.setDate(date.getDate() + delta);
+            }
+
+            return date;
+        }
+
+        function calendarDateFromCommand(normalized) {
+            const numericDate = normalized.match(/\b(?:am\s+)?(\d{1,2})[.\-/\s]+(\d{1,2})(?:[.\-/\s]+(\d{2,4}))?\b/);
+            if (!numericDate) return null;
+            if (!numericDate[3] && /\b(von|zwischen)\s+\d{1,2}\s+(bis|und)\s+\d{1,2}\b/.test(normalized)) return null;
+
+            const day = Number(numericDate[1]);
+            const month = Number(numericDate[2]);
+            let year = numericDate[3] ? Number(numericDate[3]) : new Date().getFullYear();
+            if (year < 100) year += 2000;
+            if (!Number.isFinite(day) || !Number.isFinite(month) || !Number.isFinite(year)) return null;
+            if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+
+            const date = new Date(year, month - 1, day);
+            date.setHours(0, 0, 0, 0);
+            if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+            return date;
+        }
+
+        function calendarWeekdayIndexFromCommand(normalized) {
+            const weekdays = [
+                ['sonntag', 'sunday'],
+                ['montag', 'monday'],
+                ['dienstag', 'tuesday'],
+                ['mittwoch', 'wednesday'],
+                ['donnerstag', 'thursday'],
+                ['freitag', 'friday'],
+                ['samstag', 'saturday'],
+            ];
+            return weekdays.findIndex((names) => names.some((name) => normalized.includes(name)));
+        }
+
+        function calendarTimeRangeFromCommand(normalized) {
+            const rangeMatch = normalized.match(/\b(?:von|zwischen)?\s*(\d{1,2})(?:[:.](\d{1,2}))?\s*(?:uhr)?\s*(?:bis|-|und)\s*(\d{1,2})(?:[:.](\d{1,2}))?\s*(?:uhr)?\b/);
+            if (!rangeMatch) return null;
+
+            const startHour = Number(rangeMatch[1]);
+            const startMinute = Number(rangeMatch[2] || 0);
+            const endHour = Number(rangeMatch[3]);
+            const endMinute = Number(rangeMatch[4] || 0);
+            if (![startHour, startMinute, endHour, endMinute].every(Number.isFinite)) return null;
+            if (startHour > 23 || endHour > 23 || startMinute > 59 || endMinute > 59) return null;
+            return { startHour, startMinute, endHour, endMinute };
+        }
+
+        function toLocalIsoMinute(date) {
+            const pad = (value) => String(value).padStart(2, '0');
+            return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}:00`;
+        }
+
+        function calendarRangeLabel(start, end) {
+            const day = start.toLocaleDateString([], { weekday: 'long', day: '2-digit', month: '2-digit' });
+            const startTime = start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const endTime = end.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            if (currentLanguage === 'en') return `Calendar ${day}, ${startTime}-${endTime}`;
+            if (currentLanguage === 'it') return `Calendario ${day}, ${startTime}-${endTime}`;
+            return `Kalender ${day}, ${startTime}-${endTime}`;
+        }
+
+        function calendarDayLabel(day) {
+            const label = day.toLocaleDateString([], { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+            if (currentLanguage === 'en') return `Calendar ${label}`;
+            if (currentLanguage === 'it') return `Calendario ${label}`;
+            return `Kalender ${label}`;
+        }
+
+        function handleCalendarTextCommand(prompt) {
+            const request = calendarRequestFromCommand(prompt);
+            if (!request) return false;
+            fetchCalendar(request, { userPrompt: prompt });
+            return true;
+        }
+
+        function handleCalendarCreateTextCommand(prompt) {
+            const request = calendarCreateRequestFromCommand(prompt);
+            if (!request) return false;
+            createCalendarEvent(request, { userPrompt: prompt });
+            return true;
+        }
+
+        function handleCalendarVoiceCommand(transcript) {
+            const request = calendarRequestFromCommand(transcript);
+            if (!request) return false;
+            fetchCalendar(request, { userPrompt: transcript, speak: true });
+            return true;
+        }
+
+        function handleCalendarCreateVoiceCommand(transcript) {
+            const request = calendarCreateRequestFromCommand(transcript);
+            if (!request) return false;
+            createCalendarEvent(request, { userPrompt: transcript, speak: true });
+            return true;
+        }
+
+        function createCalendarEvent(request, options = {}) {
+            if (pending) return;
+            setPending(true);
+            messages.push({ role: 'user', content: options.userPrompt || request.label });
+            messages.push({ role: 'assistant', content: 'Trage Termin ein...' });
+            renderMessages();
+            if (options.speak) {
+                pauseRecognitionForAnswer();
+                setVoiceState('thinking', t('thinking'));
+                setVoiceDetail('Ich trage den Termin ein...');
+            }
+
+            fetch('/api/calendar/add-event', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    title: request.title,
+                    start: request.start,
+                    end: request.end,
+                    calendar: request.calendar,
+                })
+            })
+            .then((response) => response.json())
+            .then((data) => {
+                messages.pop();
+                const text = data.status === 'success'
+                    ? `Eingetragen: ${request.title} (${request.calendar})`
+                    : (data.error || 'Ich konnte den Termin nicht eintragen.');
+                messages.push({ role: 'assistant', content: text });
+                renderMessages();
+                if (options.speak) speakAnswer(`${text}, Sir.`);
+            })
+            .catch((error) => {
+                messages.pop();
+                const text = `Fehler beim Eintragen des Termins: ${error.message}`;
+                messages.push({ role: 'assistant', content: text });
+                renderMessages();
+                if (options.speak) speakAnswer(text);
+            })
+            .finally(() => setPending(false));
+        }
+
+        function fetchCalendar(request, options = {}) {
+            if (pending) return;
+            setPending(true);
+            const calendarRequest = typeof request === 'string' ? calendarPeriodRequest(request) : request;
+
+            // show user action and a loading assistant message
+            messages.push({ role: 'user', content: options.userPrompt || calendarRequest.label });
+            messages.push({ role: 'assistant', content: (currentLanguage === 'de' ? 'Lade Termine...' : currentLanguage === 'en' ? 'Loading events...' : 'Caricamento appuntamenti...') });
+            renderMessages();
+            if (options.speak) {
+                pauseRecognitionForAnswer();
+                setVoiceState('thinking', t('thinking'));
+                setVoiceDetail(currentLanguage === 'de' ? 'Ich lese deinen Kalender...' : currentLanguage === 'en' ? 'Reading your calendar...' : 'Leggo il calendario...');
+            }
+
+            fetch(calendarRequest.url)
+                .then((r) => r.json())
+                .then((data) => {
+                    messages.pop(); // remove loading
+                    const formatted = formatCalendarEvents(data);
+                    messages.push({ role: 'assistant', content: formatted });
+                    renderMessages();
+                    if (options.speak) {
+                        speakAnswer(formatted);
+                    }
+                })
+                .catch((err) => {
+                    messages.pop();
+                    const errorMessage = (currentLanguage === 'de' ? 'Fehler beim Laden des Kalenders: ' : currentLanguage === 'en' ? 'Error loading calendar: ' : 'Errore nel caricamento del calendario: ') + err.message;
+                    messages.push({ role: 'assistant', content: errorMessage });
+                    renderMessages();
+                    if (options.speak) {
+                        speakAnswer(errorMessage);
+                    }
+                })
+                .finally(() => {
+                    setPending(false);
+                });
+        }
+
+        function calendarPromptLabel(period) {
+            if (period === 'today') return currentLanguage === 'de' ? 'Kalender heute' : currentLanguage === 'en' ? 'Calendar today' : 'Calendario oggi';
+            if (period === 'tomorrow') return currentLanguage === 'de' ? 'Kalender morgen' : currentLanguage === 'en' ? 'Calendar tomorrow' : 'Calendario domani';
+            return currentLanguage === 'de' ? 'Kalender Woche' : currentLanguage === 'en' ? 'Calendar week' : 'Calendario settimana';
+        }
+
         function toggleVoice() {
             setVoiceDetail(t('micClick'));
             sendFrontendEvent('voice_button_click', recognition ? 'recognition-ready' : 'recognition-missing');
@@ -530,26 +1105,50 @@
 
             if (listening) {
                 stopListening();
+                setVoiceState('idle', t('ready'));
+                setVoiceDetail(t('voiceIntro'));
                 return;
             }
 
             window.speechSynthesis.cancel();
+            setVoiceDetail(t('requestingMic'));
+            startRecognitionSession();
+        }
+
+        function handleRecognitionStartError(error) {
+            const message = error?.message || 'unknown';
+            sendFrontendEvent('voice_start_failed', message);
+            setVoiceState('idle', t('ready'));
+            setVoiceDetail(t('micBusy'));
+        }
+
+        function startRecognitionSession() {
+            if (!recognition || listening) return;
             try {
-                setVoiceDetail(t('requestingMic'));
                 sendFrontendEvent('voice_start_requested');
                 recognition.start();
             } catch (error) {
-                setVoiceState('idle', t('ready'));
-                setVoiceDetail(t('micBusy'));
-                sendFrontendEvent('voice_start_failed', error.message || 'unknown');
+                handleRecognitionStartError(error);
             }
         }
 
         function stopListening() {
+            recognitionPausedForSpeech = false;
             if (recognition && listening) {
                 recognition.stop();
             }
             listening = false;
+        }
+
+        function pauseRecognitionForAnswer() {
+            recognitionPausedForSpeech = true;
+            if (recognition && listening) {
+                try {
+                    recognition.stop();
+                } catch {
+                    // The recognizer may already be stopped by the browser.
+                }
+            }
         }
 
         function askVoice(prompt) {
@@ -559,6 +1158,7 @@
             setVoiceState('thinking', t('thinking'));
             setVoiceDetail(t('sending'));
             sendFrontendEvent('voice_chat_request', prompt);
+            pauseRecognitionForAnswer();
 
             fetch('/api/chat', {
                 method: 'POST',
@@ -585,26 +1185,46 @@
         function speakAnswer(answer) {
             const cleanAnswer = textForSpeech(answer);
             if (!cleanAnswer) {
+                recognitionPausedForSpeech = false;
                 setVoiceState('idle', t('ready'));
                 return;
             }
 
-            const utterance = new SpeechSynthesisUtterance(cleanAnswer);
-            utterance.lang = languageConfig[currentLanguage].speechLang;
-            utterance.rate = 1;
-            utterance.pitch = 0.92;
-            utterance.onstart = () => setVoiceState('speaking', t('answering'));
-            utterance.onend = () => {
-                setVoiceState('idle', t('ready'));
-                setVoiceDetail(t('tapAgain'));
-            };
-            utterance.onerror = () => {
-                setVoiceState('idle', t('ready'));
-                setVoiceDetail(t('speechError'));
-            };
+            const voice = preferredVoice();
+            const chunks = speechChunks(cleanAnswer);
+            activeSpeechUtterances = chunks.map((chunk, index) => {
+                const utterance = new SpeechSynthesisUtterance(chunk);
+                utterance.lang = languageConfig[currentLanguage].speechLang;
+                utterance.rate = 0.86;
+                utterance.pitch = 0.68;
+                utterance.volume = 1;
+                if (voice) utterance.voice = voice;
+                if (index === 0) {
+                    utterance.onstart = () => setVoiceState('speaking', t('answering'));
+                }
+                if (index === chunks.length - 1) {
+                    utterance.onend = () => {
+                        activeSpeechUtterances = [];
+                        recognitionPausedForSpeech = false;
+                        setVoiceState('idle', t('ready'));
+                        setVoiceDetail(t('tapAgain'));
+                    };
+                }
+                utterance.onerror = () => handleSpeechError();
+                return utterance;
+            });
+
             window.speechSynthesis.cancel();
-            window.speechSynthesis.speak(utterance);
-            sendFrontendEvent('speech_synthesis_speak');
+            activeSpeechUtterances.forEach((utterance) => window.speechSynthesis.speak(utterance));
+            sendFrontendEvent('speech_synthesis_speak', voice ? voice.name : 'browser-default');
+        }
+
+        function handleSpeechError() {
+            activeSpeechUtterances = [];
+            recognitionPausedForSpeech = false;
+            window.speechSynthesis.cancel();
+            setVoiceState('idle', t('ready'));
+            setVoiceDetail(t('speechError'));
         }
 
         function setVoiceState(state, label) {
@@ -618,7 +1238,199 @@
         }
 
         function localizedPrompt(prompt) {
-            return `${languageConfig[currentLanguage].answerInstruction}\n\nUser request:\n${prompt}`;
+            const antiItalianInstruction = {
+                de: ' Antworte nicht auf Italienisch, ausser ich fordere Italienisch ausdruecklich an.',
+                en: ' Do not answer in Italian unless I explicitly ask for Italian.',
+            }[currentLanguage] || '';
+            const sirInstruction = {
+                de: ' Sprich mich immer respektvoll mit Sir an.',
+                en: ' Always address me respectfully as Sir.',
+                it: ' Rivolgiti sempre a me rispettosamente come Sir.',
+            }[currentLanguage] || ' Always address me respectfully as Sir.';
+            return `${languageConfig[currentLanguage].answerInstruction}${antiItalianInstruction}${sirInstruction}\n\nUser request:\n${prompt}`;
+        }
+
+        function handleLocalVoiceCommand(transcript) {
+            if (handleCalendarCreateVoiceCommand(transcript)) return true;
+            if (handleCalendarVoiceCommand(transcript)) return true;
+            if (handleWebsiteVoiceCommand(transcript)) return true;
+            if (handleProjectorVoiceCommand(transcript)) return true;
+            return handleLanguageVoiceCommand(transcript);
+        }
+
+        function handleWebsiteVoiceCommand(transcript) {
+            const target = websiteTargetFromCommand(transcript);
+            if (!target) return false;
+
+            openWebsite(target, { speak: true });
+            return true;
+        }
+
+        function handleWebsiteTextCommand(prompt) {
+            const target = websiteTargetFromCommand(prompt);
+            if (!target) return false;
+
+            messages.push({ role: 'user', content: prompt });
+            messages.push({ role: 'assistant', content: `Oeffne ${target.url}, Sir.` });
+            renderMessages();
+            openWebsite(target, { speak: false });
+            return true;
+        }
+
+        function websiteTargetFromCommand(command) {
+            const normalized = normalizeCommandText(command);
+            const hasWebsiteIntent = [
+                /\b(geh|gehe|offne|oeffne|open|go)\b.{0,26}\b(website|webseite|seite|homepage|internet\s?seite)\b/,
+                /\b(geh|gehe|offne|oeffne|open|go)\b.{0,16}\b(auf|zu|to)\b/,
+                /\b(website|webseite|seite|homepage)\b.{0,16}\b(offnen|oeffnen|offne|oeffne|open|aufmachen)\b/,
+            ].some((pattern) => pattern.test(normalized));
+            if (!hasWebsiteIntent) return null;
+
+            const rawTarget = cleanWebsiteTarget(command);
+            const url = urlFromWebsiteTarget(rawTarget);
+            if (!url) return null;
+
+            return { raw: rawTarget, url };
+        }
+
+        function cleanWebsiteTarget(command) {
+            return String(command || '')
+                .replace(/\b(hey\s+)?jarvis\b/gi, '')
+                .replace(/\b(geh|gehe|offne|oeffne|öffne|open|go|mach|mache)\b/gi, '')
+                .replace(/\b(auf|zu|zur|zum|nach|von|vom|to|die|der|das|den|eine|einer|einen|website|webseite|seite|homepage|internetseite|internet\s+seite|bitte)\b/gi, '')
+                .replace(/\s+/g, ' ')
+                .trim()
+                .replace(/[.,!?;:]+$/g, '');
+        }
+
+        function urlFromWebsiteTarget(target) {
+            const cleaned = String(target || '').trim();
+            if (!cleaned) return '';
+
+            const lower = normalizeCommandText(cleaned);
+            const aliases = {
+                google: 'https://www.google.com',
+                youtube: 'https://www.youtube.com',
+                youtub: 'https://www.youtube.com',
+                gmail: 'https://mail.google.com',
+                maps: 'https://www.google.com/maps',
+                googlemaps: 'https://www.google.com/maps',
+                chatgpt: 'https://chatgpt.com',
+                openai: 'https://openai.com',
+                github: 'https://github.com',
+                netflix: 'https://www.netflix.com',
+                amazon: 'https://www.amazon.com',
+                wikipedia: 'https://www.wikipedia.org',
+                instagram: 'https://www.instagram.com',
+                facebook: 'https://www.facebook.com',
+                tiktok: 'https://www.tiktok.com',
+                x: 'https://x.com',
+                twitter: 'https://x.com',
+            };
+            const compact = lower.replace(/\s+/g, '');
+            if (aliases[compact]) return aliases[compact];
+
+            let candidate = cleaned
+                .toLowerCase()
+                .replace(/\s+dot\s+/g, '.')
+                .replace(/\s+punkt\s+/g, '.')
+                .replace(/\s+/g, '')
+                .replace(/[^a-z0-9.:/?#%&=_+-]/g, '');
+
+            if (!candidate) return '';
+            if (/^https?:\/\//.test(candidate)) return candidate;
+            if (candidate.includes('.')) return `https://${candidate}`;
+            return `https://www.${candidate}.com`;
+        }
+
+        function openWebsite(target, options = {}) {
+            sendFrontendEvent('browser_open_url_request', target.url);
+            if (options.speak) {
+                speakAnswer(`Oeffne ${target.url}, Sir.`);
+            }
+
+            fetch('/api/browser/open-url', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ url: target.url })
+            })
+            .then((response) => response.json())
+            .then((data) => {
+                sendFrontendEvent('browser_open_url_response', data.status || 'unknown');
+                if (data.status !== 'success' && options.speak) {
+                    speakAnswer(data.error || 'Ich konnte die Website nicht oeffnen, Sir.');
+                }
+            })
+            .catch((error) => {
+                sendFrontendEvent('browser_open_url_fetch_error', error.message);
+                if (options.speak) {
+                    speakAnswer('Ich konnte die Website nicht oeffnen, Sir.');
+                }
+            });
+        }
+
+        function handleProjectorVoiceCommand(transcript) {
+            const normalized = normalizeCommandText(transcript);
+            const mentionsProjector = /\b(projektor|projector|projektion|leinwand)\b/.test(normalized);
+            const turnOn = /(mach|mache|schalte|start|starte|turn|switch).{0,32}\b(an|on|ein)\b/.test(normalized)
+                || /\b(projektor|projector|projektion|leinwand)\s+(an|on|ein)\b/.test(normalized);
+            const turnOff = /(mach|mache|schalte|turn|switch).{0,32}\b(aus|off)\b/.test(normalized)
+                || /\b(projektor|projector|projektion|leinwand)\s+(aus|off)\b/.test(normalized);
+
+            if (mentionsProjector && turnOn) {
+                turnProjectorOn();
+                speakAnswer('Projektor ist an, Sir.');
+                return true;
+            }
+
+            if (mentionsProjector && turnOff) {
+                setMode('chat');
+                fetch('/api/projector/turn-off', { method: 'POST' }).catch(() => {});
+                speakAnswer('Projektor ist aus, Sir.');
+                return true;
+            }
+
+            if (mode === 'projector' && createShapeFromProjectorCommand(transcript)) {
+                speakAnswer(/\binternet\b/.test(normalized) ? 'Internet ist offen, Sir.' : 'Erstellt, Sir.');
+                return true;
+            }
+
+            return false;
+        }
+
+        function handleProjectorTextCommand(prompt) {
+            const normalized = normalizeCommandText(prompt);
+            const mentionsProjector = /\b(projektor|projector|projektion|leinwand)\b/.test(normalized);
+            const turnOn = /(mach|mache|schalte|start|starte|turn|switch).{0,32}\b(an|on|ein)\b/.test(normalized)
+                || /\b(projektor|projector|projektion|leinwand)\s+(an|on|ein)\b/.test(normalized);
+            const turnOff = /(mach|mache|schalte|turn|switch).{0,32}\b(aus|off)\b/.test(normalized)
+                || /\b(projektor|projector|projektion|leinwand)\s+(aus|off)\b/.test(normalized);
+
+            if (mentionsProjector && turnOn) {
+                messages.push({ role: 'user', content: prompt });
+                messages.push({ role: 'assistant', content: 'Projektor ist an, Sir.' });
+                renderMessages();
+                turnProjectorOn();
+                return true;
+            }
+
+            if (mentionsProjector && turnOff) {
+                messages.push({ role: 'user', content: prompt });
+                messages.push({ role: 'assistant', content: 'Projektor ist aus, Sir.' });
+                renderMessages();
+                setMode('chat');
+                fetch('/api/projector/turn-off', { method: 'POST' }).catch(() => {});
+                return true;
+            }
+
+            return false;
+        }
+
+        function normalizeCommandText(value) {
+            return String(value || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
         }
 
         function handleLanguageVoiceCommand(transcript) {
@@ -645,6 +1457,512 @@
 
             setLanguage(target, { speak: true });
             return true;
+        }
+
+        function handleProjectorSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('projector-input');
+            const command = input.value.trim();
+            if (!command) return;
+            if (!createShapeFromProjectorCommand(command)) {
+                openProjectorBrowser(command);
+            }
+            input.value = '';
+            input.focus();
+        }
+
+        function createShapeFromProjectorCommand(command) {
+            const normalized = normalizeCommandText(command);
+            if (/\b(alles loschen|loeschen|loschen|clear)\b/.test(normalized)) {
+                clearProjector();
+                return true;
+            }
+
+            if (/\b(internet|safari|web|online|google)\b/.test(normalized)) {
+                const query = command
+                    .replace(/mach|mache|oeffne|offne|open|suche|such|safari|internet|web|online|google|form/gi, '')
+                    .trim();
+                openProjectorBrowser(query);
+                return true;
+            }
+
+            if (shouldSearchReal3dModel(command, normalized)) {
+                openProjectorBrowser(cleanModelSearchQuery(command));
+                return true;
+            }
+
+            const is3d = false;
+            let type = null;
+            if (/\b(dreieck|triangle|pyramide)\b/.test(normalized)) type = 'triangle';
+            if (/\b(kreis|circle|kugel|ball|sphere)\b/.test(normalized)) type = 'circle';
+            if (/\b(rechteck|quadrat|square|rectangle|wuerfel|cube)\b/.test(normalized)) type = 'rectangle';
+            if (/\b(stern|star)\b/.test(normalized)) type = 'star';
+            if (/\b(herz|heart)\b/.test(normalized)) type = 'heart';
+            if (/\b(siebeneck|heptagon|7eck)\b/.test(normalized)) type = 'heptagon';
+            if (/\b(sechseck|hexagon)\b/.test(normalized)) type = 'hexagon';
+            if (/\b(raute|diamant|diamond)\b/.test(normalized)) type = 'diamond';
+            if (/\b(pfeil|arrow)\b/.test(normalized)) type = 'arrow';
+            if (/\b(schiff|boot|ship|boat)\b/.test(normalized)) type = 'ship';
+            if (/\b(haus|house|gebaeude|home)\b/.test(normalized)) type = 'house';
+            if (/\b(auto|car|wagen|fahrzeug)\b/.test(normalized)) type = 'car';
+            if (/\b(baum|tree)\b/.test(normalized)) type = 'tree';
+            if (/\b(flugzeug|plane|airplane|jet)\b/.test(normalized)) type = 'plane';
+            if (/\b(fisch|fish)\b/.test(normalized)) type = 'fish';
+            if (!type) return false;
+
+            addProjectorShape(type, { is3d, label: labelFromProjectorCommand(command, normalized) });
+            return true;
+        }
+
+        function shouldSearchReal3dModel(command, normalized) {
+            const query = cleanModelSearchQuery(command);
+            const hasModelWord = /\b(3d|modell|model|dreidimensional|sketchfab)\b/.test(normalized);
+            const hasSpecificAircraft = /\b(a\s?380|a\s?320|a\s?350|boeing|airbus|747|737|f16|f-16|jet)\b/.test(normalized);
+            const hasSpecificVehicle = /\b(tesla|ferrari|porsche|bmw|mercedes|lamborghini)\b/.test(normalized);
+            const hasSpecificObject = /\b(suche|such|zeige|finde|finden)\b/.test(normalized) && query.length > 2;
+            return hasModelWord || hasSpecificAircraft || hasSpecificVehicle || hasSpecificObject;
+        }
+
+        function cleanModelSearchQuery(command) {
+            return command
+                .replace(/mach|mache|erstelle|zeige|zeig|oeffne|offne|open|suche|such|finde|finden|internet|web|online|google|3d|modell|model|dreidimensional/gi, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function labelFromProjectorCommand(command, normalized) {
+            if (!/\b(internet|web|online|google)\b/.test(normalized)) return '';
+            return command
+                .replace(/mach|mache|erstelle|zeige|form|internet|web|online|google|3d|dreidimensional/gi, '')
+                .trim()
+                .slice(0, 28);
+        }
+
+        function openProjectorBrowser(query = '', options = {}) {
+            const browser = document.getElementById('projector-browser');
+            const input = document.getElementById('projector-browser-input');
+            projectorBrowserMode = {
+                action: options.action || 'add',
+                replaceId: options.replaceId || null,
+            };
+            browser.classList.add('open');
+            input.value = query;
+            renderProjectorBrowserResults(query);
+            input.focus();
+        }
+
+        function closeProjectorBrowser() {
+            document.getElementById('projector-browser').classList.remove('open');
+            projectorBrowserMode = { action: 'add', replaceId: null };
+            document.getElementById('projector-input').focus();
+        }
+
+        function handleProjectorBrowserSearch() {
+            renderProjectorBrowserResults(document.getElementById('projector-browser-input').value);
+        }
+
+        function renderProjectorBrowserResults(query) {
+            const container = document.getElementById('projector-browser-results');
+            const trimmedQuery = query.trim();
+            if (!trimmedQuery) {
+                renderProjectorInternetMessage('Gib ein Modell ein, zum Beispiel: A380, Airbus A380, Auto, Haus oder Schiff.');
+                return;
+            }
+            container.innerHTML = '<div class="projector-browser-loading">Verbinde mit Sketchfab und suche echte 3D-Modelle...</div>';
+            fetch(`/api/projector/search-3d?query=${encodeURIComponent(trimmedQuery)}`)
+                .then((response) => response.json())
+                .then((data) => {
+                    if (data.status === 'success' && data.results && data.results.length) {
+                        renderProjector3dResults(data.results, data);
+                    } else {
+                        renderProjectorInternetMessage(
+                            data.error
+                                ? `Internet-Suche fehlgeschlagen: ${data.error}`
+                                : `Keine echten 3D-Modelle fuer "${trimmedQuery}" gefunden.`,
+                            true,
+                        );
+                    }
+                })
+                .catch((error) => {
+                    renderProjectorInternetMessage(`Keine Verbindung zur echten 3D-Suche: ${error.message}`, true);
+                });
+        }
+
+        function renderProjector3dResults(results, data = {}) {
+            const container = document.getElementById('projector-browser-results');
+            const sourceLabel = data.searchQuery
+                ? `<div class="projector-browser-source">Quelle: Sketchfab · Suche: ${escapeHtml(data.searchQuery)}</div>`
+                : '<div class="projector-browser-source">Quelle: Sketchfab</div>';
+            container.innerHTML = sourceLabel + results.map((item) => `
+                <button type="button" class="projector-browser-result is-3d-result" data-embed-url="${escapeHtml(item.embedUrl)}" data-title="${escapeHtml(item.name)}">
+                    <span class="projector-browser-preview image-preview">
+                        ${item.thumbnail ? `<img src="${escapeHtml(item.thumbnail)}" alt="">` : shapeSvgMarkup({ type: 'custom', is3d: true, view: 'front' })}
+                    </span>
+                    <span>${escapeHtml(item.name)}</span>
+                    ${item.author ? `<small>${escapeHtml(item.author)}</small>` : ''}
+                </button>
+            `).join('');
+            container.querySelectorAll('.projector-browser-result').forEach((button) => {
+                button.addEventListener('click', () => {
+                    const options = {
+                        title: button.dataset.title || '3D model',
+                        embedUrl: button.dataset.embedUrl,
+                        is3d: true,
+                        size: 330,
+                    };
+                    if (projectorBrowserMode.action === 'replace' && projectorBrowserMode.replaceId) {
+                        replaceProjectorShape(projectorBrowserMode.replaceId, 'embed3d', options);
+                    } else {
+                        addProjectorShape('embed3d', options);
+                    }
+                    closeProjectorBrowser();
+                });
+            });
+        }
+
+        function renderProjectorInternetMessage(message, isError = false) {
+            const container = document.getElementById('projector-browser-results');
+            container.innerHTML = `<div class="projector-browser-loading${isError ? ' is-error' : ''}">${escapeHtml(message)}</div>`;
+        }
+
+        function addProjectorShape(type, options = {}) {
+            const stage = document.getElementById('projector-stage');
+            const rect = stage.getBoundingClientRect();
+            const id = `shape-${Date.now()}-${Math.round(Math.random() * 1000)}`;
+            const size = options.size || (['ship', 'car', 'plane'].includes(type) ? 190 : type === 'triangle' ? 150 : 136);
+            const shape = {
+                id,
+                type,
+                x: options.x ?? Math.max(24, Math.round((rect.width - size) / 2)),
+                y: options.y ?? Math.max(24, Math.round((rect.height - size) / 2)),
+                size,
+                rotation: type === 'triangle' ? -8 : 0,
+                is3d: Boolean(options.is3d),
+                label: options.label || '',
+                title: options.title || '',
+                embedUrl: options.embedUrl || '',
+            };
+            projectorShapes.push(shape);
+            selectedProjectorShapeId = id;
+            renderProjectorShapes();
+        }
+
+        function replaceProjectorShape(id, type, options = {}) {
+            const shape = projectorShapes.find((item) => item.id === id);
+            if (!shape) {
+                addProjectorShape(type, options);
+                return;
+            }
+            const nextSize = options.size || shape.size;
+            Object.assign(shape, {
+                type,
+                size: nextSize,
+                rotation: type === 'embed3d' ? 0 : shape.rotation,
+                is3d: Boolean(options.is3d),
+                label: options.label || '',
+                title: options.title || '',
+                embedUrl: options.embedUrl || '',
+            });
+            selectedProjectorShapeId = shape.id;
+            renderProjectorShapes();
+        }
+
+        function deleteProjectorShape(id) {
+            const index = projectorShapes.findIndex((shape) => shape.id === id);
+            if (index === -1) return;
+            projectorShapes.splice(index, 1);
+            selectedProjectorShapeId = projectorShapes[index]?.id || projectorShapes[index - 1]?.id || null;
+            renderProjectorShapes();
+        }
+
+        function clearProjector() {
+            projectorShapes.length = 0;
+            selectedProjectorShapeId = null;
+            renderProjectorShapes();
+            fetch('/api/projector/clear-visualization', { method: 'POST' }).catch(() => {});
+        }
+
+        function renderProjectorShapes() {
+            const stage = document.getElementById('projector-stage');
+            stage.querySelectorAll('.projector-shape').forEach((node) => node.remove());
+
+            projectorShapes.forEach((shape) => {
+                const node = document.createElement(shape.type === 'embed3d' ? 'div' : 'button');
+                if (shape.type !== 'embed3d') {
+                    node.type = 'button';
+                } else {
+                    node.tabIndex = 0;
+                    node.setAttribute('role', 'group');
+                }
+                node.className = `projector-shape projector-shape-${shape.type}${shape.type === 'embed3d' ? ' has-embed' : ' has-svg'}${shape.is3d ? ' is-3d' : ''}`;
+                node.dataset.id = shape.id;
+                node.style.left = `${shape.x}px`;
+                node.style.top = `${shape.y}px`;
+                node.style.width = `${shape.size}px`;
+                node.style.height = `${shape.size}px`;
+                node.style.setProperty('--shape-size', `${shape.size}px`);
+                node.style.transform = `rotate(${shape.rotation}deg)`;
+                node.classList.toggle('selected', shape.id === selectedProjectorShapeId);
+                node.setAttribute('aria-label', shape.label || shape.type);
+                node.addEventListener('pointerdown', startProjectorDrag);
+                node.addEventListener('wheel', resizeProjectorWithWheel, { passive: false });
+                if (shape.type === 'embed3d') {
+                    node.insertAdjacentHTML('beforeend', embed3dMarkup(shape));
+                } else {
+                    node.insertAdjacentHTML('beforeend', shapeSvgMarkup(shape));
+                }
+
+                if (shape.label) {
+                    const label = document.createElement('span');
+                    label.className = 'projector-shape-label';
+                    label.textContent = shape.label;
+                    node.appendChild(label);
+                }
+
+                const handle = document.createElement('span');
+                handle.className = 'projector-resize-handle';
+                handle.addEventListener('pointerdown', startProjectorResize);
+                node.appendChild(handle);
+
+                const rotateHandle = document.createElement('span');
+                rotateHandle.className = 'projector-rotate-handle';
+                rotateHandle.addEventListener('pointerdown', startProjectorRotate);
+                node.appendChild(rotateHandle);
+
+                const toolbar = document.createElement('span');
+                toolbar.className = 'projector-model-toolbar';
+
+                if (shape.type === 'embed3d') {
+                    const moveHandle = document.createElement('span');
+                    moveHandle.className = 'projector-move-handle';
+                    moveHandle.textContent = 'Move';
+                    moveHandle.addEventListener('pointerdown', startProjectorDrag);
+                    node.appendChild(moveHandle);
+
+                    const replaceButton = document.createElement('button');
+                    replaceButton.type = 'button';
+                    replaceButton.className = 'projector-model-tool';
+                    replaceButton.textContent = 'Ersetzen';
+                    replaceButton.addEventListener('pointerdown', (event) => event.stopPropagation());
+                    replaceButton.addEventListener('click', (event) => {
+                        event.stopPropagation();
+                        openProjectorBrowser(shape.title || '', { action: 'replace', replaceId: shape.id });
+                    });
+                    toolbar.appendChild(replaceButton);
+                }
+
+                const deleteButton = document.createElement('button');
+                deleteButton.type = 'button';
+                deleteButton.className = 'projector-model-tool danger';
+                deleteButton.textContent = 'Loeschen';
+                deleteButton.addEventListener('pointerdown', (event) => event.stopPropagation());
+                deleteButton.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    deleteProjectorShape(shape.id);
+                });
+                toolbar.appendChild(deleteButton);
+                node.appendChild(toolbar);
+                stage.appendChild(node);
+            });
+        }
+
+        function embed3dMarkup(shape) {
+            const title = escapeHtml(shape.title || '3D model');
+            const src = escapeHtml(withSketchfabEmbedParams(shape.embedUrl || ''));
+            return `
+                <iframe
+                    class="projector-embed-frame"
+                    title="${title}"
+                    src="${src}"
+                    allow="autoplay; fullscreen; xr-spatial-tracking"
+                    allowfullscreen
+                    mozallowfullscreen="true"
+                    webkitallowfullscreen="true"
+                ></iframe>
+                <span class="projector-embed-title">${title}</span>
+            `;
+        }
+
+        function withSketchfabEmbedParams(url) {
+            if (!url) return '';
+            const separator = url.includes('?') ? '&' : '?';
+            return `${url}${separator}autostart=1&ui_theme=light&ui_infos=0&ui_controls=1&ui_stop=0&ui_watermark=0`;
+        }
+
+        function shapeSvgMarkup(shape) {
+            const view = shape.view || 'front';
+            const is3d = Boolean(shape.is3d);
+            const type = shape.type || 'custom';
+            const depth = is3d ? '<path class="projector-svg-depth" d="M24 30 L40 18 H82 L96 32 V74 L82 90 H34 L24 76 Z" />' : '';
+            const shapes = {
+                circle: is3d
+                    ? '<circle cx="52" cy="50" r="34" /><path class="projector-svg-highlight" d="M31 31 C39 20 58 17 70 28 C51 26 38 32 31 48 Z" />'
+                    : '<circle cx="50" cy="50" r="39" />',
+                rectangle: is3d
+                    ? '<path class="projector-svg-depth" d="M30 20 H76 L92 34 V82 H44 L30 68 Z" /><rect x="16" y="16" width="62" height="62" rx="5" />'
+                    : '<rect x="15" y="15" width="70" height="70" rx="5" />',
+                triangle: is3d
+                    ? '<path class="projector-svg-depth" d="M52 8 L90 88 L52 74 Z" /><polygon points="50,8 88,88 12,88" />'
+                    : '<polygon points="50,8 90,88 10,88" />',
+                star: '<polygon points="50,6 61,36 94,37 67,56 78,90 50,70 22,90 33,56 6,37 39,36" />',
+                heart: '<path d="M50 88 C22 64 6 50 6 29 C6 14 16 6 30 6 C39 6 46 11 50 20 C54 11 61 6 70 6 C84 6 94 14 94 29 C94 50 78 64 50 88 Z" />',
+                hexagon: '<polygon points="25,8 75,8 96,50 75,92 25,92 4,50" />',
+                heptagon: '<polygon points="50,4 84,20 98,55 76,91 34,91 7,62 16,21" />',
+                diamond: '<polygon points="50,4 94,50 50,96 6,50" />',
+                arrow: '<polygon points="6,36 58,36 58,16 96,50 58,84 58,64 6,64" />',
+                ship: svgShip(view, is3d),
+                house: svgHouse(view, is3d),
+                car: svgCar(view, is3d),
+                tree: '<path d="M46 54 H18 L35 36 H24 L42 14 L60 36 H49 L66 54 H54 V84 H46 Z" />',
+                plane: '<path d="M8 54 L92 18 L73 54 L92 88 L8 54 Z M38 54 L73 54 L60 64 Z" />',
+                fish: '<path d="M10 50 C28 24 66 24 84 50 C66 76 28 76 10 50 Z M84 50 L98 34 V66 Z" />',
+                custom: `${depth}<path d="M50 6 L86 20 L96 58 L72 94 H28 L4 58 L14 20 Z" />`,
+            };
+            return `<svg class="projector-svg" viewBox="0 0 100 100" aria-hidden="true">${shapes[type] || shapes.custom}</svg>`;
+        }
+
+        function svgShip(view, is3d) {
+            if (is3d && view === 'back') {
+                return '<path class="projector-svg-depth" d="M24 36 H76 L84 68 L68 86 H32 L16 68 Z" /><path d="M28 28 H72 L82 66 L64 84 H36 L18 66 Z" /><rect x="42" y="12" width="16" height="20" />';
+            }
+            if (is3d && (view === 'left' || view === 'right')) {
+                return '<path class="projector-svg-depth" d="M18 52 H84 L72 78 H28 Z" /><path d="M8 44 H92 L76 76 H24 Z" /><polygon points="46,12 48,44 22,44" /><polygon points="52,18 54,44 78,44" />';
+            }
+            return '<path d="M8 48 H92 L76 78 H24 Z" /><polygon points="48,10 50,48 20,48" /><polygon points="54,18 56,48 82,48" />';
+        }
+
+        function svgHouse(view, is3d) {
+            if (is3d && view === 'back') {
+                return '<path class="projector-svg-depth" d="M24 42 L50 18 L78 42 V88 H24 Z" /><path d="M18 43 L50 14 L82 43 V88 H18 Z" /><rect x="40" y="54" width="20" height="18" rx="2" />';
+            }
+            if (is3d && (view === 'left' || view === 'right')) {
+                return '<path class="projector-svg-depth" d="M28 42 L54 18 L86 42 V86 H28 Z" /><path d="M14 42 L45 15 L76 42 V86 H14 Z" /><polygon class="projector-svg-highlight" points="45,15 86,42 76,42" />';
+            }
+            return '<path d="M16 44 L50 14 L84 44 V88 H16 Z" /><rect class="projector-svg-cut" x="42" y="58" width="16" height="30" rx="2" /><rect class="projector-svg-highlight" x="24" y="52" width="14" height="14" rx="2" /><rect class="projector-svg-highlight" x="62" y="52" width="14" height="14" rx="2" />';
+        }
+
+        function svgCar(view, is3d) {
+            if (is3d && view === 'back') {
+                return '<path d="M24 38 H76 L86 58 V76 H14 V58 Z" /><rect class="projector-svg-cut" x="32" y="44" width="36" height="12" rx="2" /><circle class="projector-svg-cut" cx="30" cy="76" r="7" /><circle class="projector-svg-cut" cx="70" cy="76" r="7" />';
+            }
+            if (is3d && (view === 'left' || view === 'right')) {
+                return '<path class="projector-svg-depth" d="M18 44 H78 L92 62 V76 H12 V58 Z" /><path d="M8 52 H92 L82 76 H18 Z" /><path d="M30 32 H62 L78 52 H18 Z" /><circle class="projector-svg-cut" cx="30" cy="76" r="8" /><circle class="projector-svg-cut" cx="72" cy="76" r="8" />';
+            }
+            return '<path d="M10 52 H90 L80 76 H20 Z" /><path d="M30 32 H62 L78 52 H18 Z" /><circle class="projector-svg-cut" cx="30" cy="76" r="8" /><circle class="projector-svg-cut" cx="72" cy="76" r="8" />';
+        }
+
+        function selectedProjectorShape() {
+            return projectorShapes.find((shape) => shape.id === selectedProjectorShapeId) || null;
+        }
+
+        function startProjectorDrag(event) {
+            if (
+                event.target.classList.contains('projector-resize-handle')
+                || event.target.classList.contains('projector-rotate-handle')
+            ) return;
+            const node = event.currentTarget.closest('.projector-shape') || event.currentTarget;
+            const shape = projectorShapes.find((item) => item.id === node.dataset.id);
+            if (!shape) return;
+            selectedProjectorShapeId = shape.id;
+            const rect = node.getBoundingClientRect();
+            projectorDragState = {
+                id: shape.id,
+                offsetX: event.clientX - rect.left,
+                offsetY: event.clientY - rect.top,
+            };
+            node.setPointerCapture(event.pointerId);
+            renderProjectorShapes();
+        }
+
+        function startProjectorResize(event) {
+            event.stopPropagation();
+            const node = event.currentTarget.closest('.projector-shape');
+            const shape = projectorShapes.find((item) => item.id === node.dataset.id);
+            if (!shape) return;
+            selectedProjectorShapeId = shape.id;
+            projectorResizeState = {
+                id: shape.id,
+                startX: event.clientX,
+                startY: event.clientY,
+                startSize: shape.size,
+            };
+            node.setPointerCapture(event.pointerId);
+            renderProjectorShapes();
+        }
+
+        function startProjectorRotate(event) {
+            event.stopPropagation();
+            const node = event.currentTarget.closest('.projector-shape');
+            const shape = projectorShapes.find((item) => item.id === node.dataset.id);
+            if (!shape) return;
+            selectedProjectorShapeId = shape.id;
+            projectorRotateState = {
+                id: shape.id,
+                startX: event.clientX,
+                startRotation: shape.rotation,
+            };
+            node.setPointerCapture(event.pointerId);
+            renderProjectorShapes();
+        }
+
+        function handleProjectorPointerMove(event) {
+            const stage = document.getElementById('projector-stage');
+            if (!stage) return;
+            const stageRect = stage.getBoundingClientRect();
+
+            if (projectorDragState) {
+                const shape = projectorShapes.find((item) => item.id === projectorDragState.id);
+                if (!shape) return;
+                shape.x = clamp(event.clientX - stageRect.left - projectorDragState.offsetX, 0, stageRect.width - shape.size);
+                shape.y = clamp(event.clientY - stageRect.top - projectorDragState.offsetY, 0, stageRect.height - shape.size);
+                renderProjectorShapes();
+            }
+
+            if (projectorResizeState) {
+                const shape = projectorShapes.find((item) => item.id === projectorResizeState.id);
+                if (!shape) return;
+                const delta = Math.max(event.clientX - projectorResizeState.startX, event.clientY - projectorResizeState.startY);
+                shape.size = clamp(projectorResizeState.startSize + delta, 54, Math.min(stageRect.width, stageRect.height) * 0.72);
+                shape.x = clamp(shape.x, 0, stageRect.width - shape.size);
+                shape.y = clamp(shape.y, 0, stageRect.height - shape.size);
+                renderProjectorShapes();
+            }
+
+            if (projectorRotateState) {
+                const shape = projectorShapes.find((item) => item.id === projectorRotateState.id);
+                if (!shape) return;
+                shape.rotation = projectorRotateState.startRotation + ((event.clientX - projectorRotateState.startX) * 0.9);
+                renderProjectorShapes();
+            }
+        }
+
+        function endProjectorInteraction() {
+            projectorDragState = null;
+            projectorResizeState = null;
+            projectorRotateState = null;
+        }
+
+        function handleProjectorHotkeys(event) {
+            if (mode !== 'projector') return;
+            const active = document.activeElement;
+            if (active && ['INPUT', 'TEXTAREA'].includes(active.tagName)) return;
+            if ((event.key === 'Delete' || event.key === 'Backspace') && selectedProjectorShapeId) {
+                event.preventDefault();
+                deleteProjectorShape(selectedProjectorShapeId);
+            }
+        }
+
+        function resizeProjectorWithWheel(event) {
+            event.preventDefault();
+            const shape = projectorShapes.find((item) => item.id === event.currentTarget.dataset.id);
+            if (!shape) return;
+            selectedProjectorShapeId = shape.id;
+            shape.size = clamp(shape.size + (event.deltaY < 0 ? 12 : -12), 54, 620);
+            renderProjectorShapes();
+        }
+
+        function clamp(value, min, max) {
+            return Math.max(min, Math.min(max, value));
         }
 
         function detectLanguageTarget(value) {

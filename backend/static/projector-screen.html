@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jarvis - Projector Screen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .projector-canvas {
+            flex: 1;
+            position: relative;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .visualization-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .shape {
+            transition: all 0.3s ease;
+        }
+
+        .circle {
+            fill: var(--color, #fff);
+            opacity: var(--opacity, 1);
+        }
+
+        .rectangle {
+            fill: var(--color, #fff);
+            opacity: var(--opacity, 1);
+        }
+
+        .triangle {
+            fill: var(--color, #fff);
+            opacity: var(--opacity, 1);
+        }
+
+        .text {
+            fill: var(--color, #fff);
+            opacity: var(--opacity, 1);
+            font-size: var(--font-size, 24px);
+            font-family: var(--font-family, Arial);
+            text-anchor: middle;
+            dominant-baseline: middle;
+        }
+
+        .teacher-screen {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 25%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            border-left: 3px solid #00ff00;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            box-shadow: -4px 0 15px rgba(0, 255, 0, 0.2);
+        }
+
+        .teacher-header {
+            padding: 20px;
+            background: rgba(0, 255, 0, 0.1);
+            border-bottom: 2px solid #00ff00;
+            text-align: center;
+        }
+
+        .teacher-header h2 {
+            color: #00ff00;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .teacher-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column-reverse;
+        }
+
+        .teacher-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .teacher-messages::-webkit-scrollbar-track {
+            background: rgba(0, 255, 0, 0.1);
+        }
+
+        .teacher-messages::-webkit-scrollbar-thumb {
+            background: #00ff00;
+            border-radius: 3px;
+        }
+
+        .message {
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border-left: 4px solid;
+            animation: slideIn 0.3s ease;
+            word-wrap: break-word;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .message.status {
+            background: rgba(0, 255, 0, 0.1);
+            border-left-color: #00ff00;
+            color: #00ff00;
+        }
+
+        .message.text {
+            background: rgba(100, 150, 255, 0.1);
+            border-left-color: #6496ff;
+            color: #b0c4ff;
+        }
+
+        .message.command {
+            background: rgba(255, 200, 0, 0.1);
+            border-left-color: #ffc800;
+            color: #ffd644;
+        }
+
+        .message.error {
+            background: rgba(255, 0, 0, 0.1);
+            border-left-color: #ff0000;
+            color: #ff6b6b;
+        }
+
+        .projector-info {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #00ff00;
+            border-radius: 8px;
+            padding: 15px;
+            font-size: 12px;
+            color: #00ff00;
+            z-index: 999;
+            min-width: 200px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .info-label {
+            color: #00aa00;
+            font-weight: bold;
+        }
+
+        .info-value {
+            color: #00ff00;
+            margin-left: 10px;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+
+        .status-online {
+            background: #00ff00;
+            animation: pulse 1.5s infinite;
+        }
+
+        .status-offline {
+            background: #ff0000;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .control-panel {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #00ff00;
+            border-radius: 8px;
+            padding: 15px;
+            z-index: 999;
+            display: flex;
+            gap: 10px;
+        }
+
+        .control-btn {
+            padding: 8px 12px;
+            background: rgba(0, 255, 0, 0.2);
+            color: #00ff00;
+            border: 1px solid #00ff00;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+            font-family: 'Courier New', monospace;
+        }
+
+        .control-btn:hover {
+            background: rgba(0, 255, 0, 0.4);
+            text-shadow: 0 0 10px #00ff00;
+        }
+
+        .control-btn:active {
+            transform: scale(0.95);
+        }
+
+        .brightness-slider {
+            width: 100px;
+        }
+
+        .slider {
+            width: 100%;
+            height: 4px;
+            background: rgba(0, 255, 0, 0.2);
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+            border-radius: 2px;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            background: #00ff00;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 12px;
+            height: 12px;
+            background: #00ff00;
+            cursor: pointer;
+            border-radius: 50%;
+            border: none;
+        }
+
+        .fullscreen-btn {
+            padding: 8px 16px;
+            background: rgba(0, 255, 0, 0.3);
+            color: #00ff00;
+            border: 1px solid #00ff00;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .fullscreen-btn:hover {
+            background: rgba(0, 255, 0, 0.5);
+        }
+
+        .teacher-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1001;
+        }
+
+        .toggle-btn {
+            padding: 10px 15px;
+            background: rgba(0, 255, 0, 0.2);
+            color: #00ff00;
+            border: 2px solid #00ff00;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .toggle-btn.active {
+            background: rgba(0, 255, 0, 0.4);
+            text-shadow: 0 0 10px #00ff00;
+        }
+
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #00ff00;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .spinner {
+            border: 3px solid rgba(0, 255, 0, 0.2);
+            border-top: 3px solid #00ff00;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="projector-canvas" id="projector-canvas">
+        <div class="loading">
+            <div class="spinner"></div>
+            <p>Projector Canvas wird geladen...</p>
+        </div>
+        <svg id="visualization-svg"></svg>
+    </div>
+
+    <div class="teacher-screen" id="teacher-screen">
+        <div class="teacher-header">
+            <h2>📺 Teacher Screen</h2>
+        </div>
+        <div class="teacher-messages" id="teacher-messages"></div>
+    </div>
+
+    <div class="projector-info" id="projector-info">
+        <div class="info-row">
+            <span class="info-label">Status:</span>
+            <span class="info-value">
+                <span class="status-indicator status-online"></span>Online
+            </span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Mode:</span>
+            <span class="info-value" id="mode-value">Initializing...</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Brightness:</span>
+            <span class="info-value" id="brightness-value">100%</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Objects:</span>
+            <span class="info-value" id="objects-value">0</span>
+        </div>
+    </div>
+
+    <div class="control-panel" id="control-panel">
+        <button class="control-btn" id="clear-btn">Clear</button>
+        <button class="control-btn toggle-btn" id="teacher-toggle">Teacher Screen</button>
+        <button class="control-btn" id="fullscreen-btn">Fullscreen</button>
+    </div>
+
+    <div class="teacher-toggle" id="teacher-toggle-panel">
+        <button class="toggle-btn" id="teacher-toggle-btn">📺 Teacher</button>
+    </div>
+
+    <script>
+        const API_BASE = window.location.origin;
+        let isTeacherVisible = true;
+        let currentVisualization = {};
+        let eventSource = null;
+        let draggedElement = null;
+        let draggedObjectId = null;
+        let dragOffsetX = 0;
+        let dragOffsetY = 0;
+
+        // Initialize WebSocket or Server-Sent Events connection
+        async function initializeConnection() {
+            try {
+                // Try to connect via WebSocket for real-time updates
+                console.log('Initializing projector connection...');
+                
+                // Fetch initial state
+                await updateProjectorState();
+                
+                // Start polling for updates
+                setInterval(updateProjectorState, 1000);
+                setInterval(updateVisualization, 500);
+                
+                // Log success
+                console.log('Projector interface initialized');
+            } catch (error) {
+                console.error('Error initializing connection:', error);
+            }
+        }
+
+        async function updateProjectorState() {
+            try {
+                const response = await fetch(`${API_BASE}/api/projector/state`);
+                if (!response.ok) return;
+                
+                const data = await response.json();
+                updateStateUI(data);
+            } catch (error) {
+                console.error('Error fetching projector state:', error);
+            }
+        }
+
+        async function updateVisualization() {
+            try {
+                const response = await fetch(`${API_BASE}/api/projector/visualization`);
+                if (!response.ok) return;
+                
+                const data = await response.json();
+                renderVisualization(data.objects || []);
+            } catch (error) {
+                console.error('Error fetching visualization:', error);
+            }
+        }
+
+        function updateStateUI(state) {
+            if (!state) return;
+            
+            document.getElementById('mode-value').textContent = state.mode || 'unknown';
+            document.getElementById('brightness-value').textContent = 
+                (state.config?.brightness || 100) + '%';
+            document.getElementById('objects-value').textContent = 
+                state.object_count || 0;
+        }
+
+        function renderVisualization(objects) {
+            const svg = document.getElementById('visualization-svg');
+            
+            // Clear existing shapes
+            svg.querySelectorAll('.shape').forEach(el => el.remove());
+            
+            const width = svg.clientWidth;
+            const height = svg.clientHeight;
+            
+            objects.forEach(obj => {
+                const x = (obj.x / 100) * width;
+                const y = (obj.y / 100) * height;
+                const w = (obj.width / 100) * width;
+                const h = (obj.height / 100) * height;
+                
+                let element;
+                
+                switch (obj.type) {
+                    case 'circle':
+                        element = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                        element.setAttribute('cx', x + w/2);
+                        element.setAttribute('cy', y + h/2);
+                        element.setAttribute('r', w/2);
+                        break;
+                    
+                    case 'rectangle':
+                        element = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                        element.setAttribute('x', x);
+                        element.setAttribute('y', y);
+                        element.setAttribute('width', w);
+                        element.setAttribute('height', h);
+                        break;
+                    
+                    case 'triangle':
+                        element = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+                        const points = [
+                            [x + w/2, y],
+                            [x + w, y + h],
+                            [x, y + h]
+                        ].map(p => p.join(',')).join(' ');
+                        element.setAttribute('points', points);
+                        break;
+                    
+                    case 'text':
+                        element = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                        element.setAttribute('x', x + w/2);
+                        element.setAttribute('y', y + h/2);
+                        element.setAttribute('font-size', obj.properties?.font_size || 24);
+                        element.textContent = obj.properties?.text || '';
+                        break;
+                    
+                    case 'arrow':
+                        element = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                        element.setAttribute('x1', x);
+                        element.setAttribute('y1', y);
+                        element.setAttribute('x2', x + Math.cos(obj.rotation * Math.PI / 180) * w);
+                        element.setAttribute('y2', y + Math.sin(obj.rotation * Math.PI / 180) * w);
+                        element.setAttribute('stroke-width', 2);
+                        element.setAttribute('marker-end', 'url(#arrowhead)');
+                        break;
+                }
+                
+                if (element) {
+                    element.classList.add('shape');
+                    element.setAttribute('data-object-id', obj.id);
+                    element.setAttribute('data-object-type', obj.type);
+                    element.setAttribute('--color', obj.color || '#FFFFFF');
+                    element.setAttribute('--opacity', obj.opacity || 1);
+                    element.setAttribute('fill', obj.color || '#FFFFFF');
+                    element.setAttribute('stroke', 'none');
+                    element.setAttribute('opacity', obj.opacity || 1);
+                    
+                    if (obj.rotation && obj.type !== 'text') {
+                        element.setAttribute('transform', 
+                            `rotate(${obj.rotation} ${x + w/2} ${y + h/2})`);
+                    }
+
+                    // Add drag functionality
+                    element.style.cursor = 'move';
+                    element.addEventListener('mousedown', (e) => startDrag(e, obj.id, x, y, e.clientX, e.clientY));
+                    element.addEventListener('touchstart', (e) => startDrag(e, obj.id, x, y, e.touches[0].clientX, e.touches[0].clientY));
+                    
+                    svg.appendChild(element);
+                }
+            });
+        }
+
+        // Drag functionality
+        function startDrag(e, objectId, elemX, elemY, clientX, clientY) {
+            e.preventDefault();
+            draggedObjectId = objectId;
+            draggedElement = e.target;
+            dragOffsetX = clientX - elemX;
+            dragOffsetY = clientY - elemY;
+
+            // Highlight while dragging
+            draggedElement.style.opacity = 0.7;
+            draggedElement.classList.add('selected');
+
+            document.addEventListener('mousemove', onDrag);
+            document.addEventListener('touchmove', onDrag);
+            document.addEventListener('mouseup', stopDrag);
+            document.addEventListener('touchend', stopDrag);
+        }
+
+        function onDrag(e) {
+            if (!draggedElement) return;
+
+            const svg = document.getElementById('visualization-svg');
+            const rect = svg.getBoundingClientRect();
+            
+            let clientX, clientY;
+            if (e.touches) {
+                clientX = e.touches[0].clientX;
+                clientY = e.touches[0].clientY;
+            } else {
+                clientX = e.clientX;
+                clientY = e.clientY;
+            }
+
+            const newX = clientX - rect.left - dragOffsetX;
+            const newY = clientY - rect.top - dragOffsetY;
+
+            // Update element position
+            const type = draggedElement.getAttribute('data-object-type');
+            const width = parseFloat(draggedElement.getAttribute('width') || draggedElement.getAttribute('r') * 2 || 50);
+            const height = parseFloat(draggedElement.getAttribute('height') || draggedElement.getAttribute('r') * 2 || 50);
+
+            // Constrain to bounds
+            const constrainedX = Math.max(0, Math.min(newX, rect.width - width));
+            const constrainedY = Math.max(0, Math.min(newY, rect.height - height));
+
+            if (type === 'circle') {
+                const cx = constrainedX + width / 2;
+                const cy = constrainedY + height / 2;
+                draggedElement.setAttribute('cx', cx);
+                draggedElement.setAttribute('cy', cy);
+            } else {
+                draggedElement.setAttribute('x', constrainedX);
+                draggedElement.setAttribute('y', constrainedY);
+            }
+        }
+
+        function stopDrag() {
+            if (!draggedElement) return;
+
+            draggedElement.style.opacity = 1;
+            draggedElement.classList.remove('selected');
+
+            // Send update to server
+            if (draggedObjectId) {
+                const svg = document.getElementById('visualization-svg');
+                const rect = svg.getBoundingClientRect();
+                
+                let x, y;
+                const type = draggedElement.getAttribute('data-object-type');
+                
+                if (type === 'circle') {
+                    x = (parseFloat(draggedElement.getAttribute('cx')) - rect.width / 2) / rect.width * 100;
+                    y = (parseFloat(draggedElement.getAttribute('cy')) - rect.height / 2) / rect.height * 100;
+                } else {
+                    x = parseFloat(draggedElement.getAttribute('x')) / rect.width * 100;
+                    y = parseFloat(draggedElement.getAttribute('y')) / rect.height * 100;
+                }
+
+                updateObjectPosition(draggedObjectId, x, y);
+            }
+
+            draggedElement = null;
+            draggedObjectId = null;
+
+            document.removeEventListener('mousemove', onDrag);
+            document.removeEventListener('touchmove', onDrag);
+            document.removeEventListener('mouseup', stopDrag);
+            document.removeEventListener('touchend', stopDrag);
+        }
+
+        async function updateObjectPosition(objectId, x, y) {
+            try {
+                const response = await fetch(`${API_BASE}/api/projector/update-object-position`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id: objectId, x, y })
+                });
+                if (!response.ok) console.warn('Failed to update position');
+            } catch (error) {
+                console.error('Error updating position:', error);
+            }
+        }
+
+        // Teacher screen message handling
+        async function updateTeacherMessages() {
+            try {
+                const response = await fetch(`${API_BASE}/api/projector/teacher-messages`);
+                if (!response.ok) return;
+                
+                const messages = await response.json();
+                const container = document.getElementById('teacher-messages');
+                
+                // Limit to last 20 messages
+                const recentMessages = messages.slice(-20);
+                
+                container.innerHTML = recentMessages.map(msg => `
+                    <div class="message ${msg.type}">
+                        <strong>${new Date(msg.timestamp).toLocaleTimeString('de-DE')}</strong>
+                        <p>${msg.text}</p>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error fetching teacher messages:', error);
+            }
+        }
+
+        // Control buttons
+        document.getElementById('clear-btn')?.addEventListener('click', async () => {
+            try {
+                await fetch(`${API_BASE}/api/projector/clear-visualization`, {
+                    method: 'POST'
+                });
+            } catch (error) {
+                console.error('Error clearing visualization:', error);
+            }
+        });
+
+        document.getElementById('teacher-toggle-btn')?.addEventListener('click', () => {
+            const screen = document.getElementById('teacher-screen');
+            isTeacherVisible = !isTeacherVisible;
+            screen.style.display = isTeacherVisible ? 'flex' : 'none';
+            
+            const btn = document.getElementById('teacher-toggle-btn');
+            btn.classList.toggle('active', isTeacherVisible);
+        });
+
+        document.getElementById('fullscreen-btn')?.addEventListener('click', () => {
+            const canvas = document.getElementById('projector-canvas');
+            if (!document.fullscreenElement) {
+                canvas.requestFullscreen().catch(err => {
+                    console.error('Fullscreen request failed:', err);
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        });
+
+        // Update teacher messages periodically
+        setInterval(updateTeacherMessages, 2000);
+
+        // Initialize on load
+        window.addEventListener('load', initializeConnection);
+        
+        // Add arrow marker for arrows
+        window.addEventListener('load', () => {
+            const svg = document.getElementById('visualization-svg');
+            const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+            const marker = document.createElementNS('http://www.w3.org/2000/svg', 'marker');
+            marker.setAttribute('id', 'arrowhead');
+            marker.setAttribute('markerWidth', '10');
+            marker.setAttribute('markerHeight', '10');
+            marker.setAttribute('refX', '9');
+            marker.setAttribute('refY', '3');
+            marker.setAttribute('orient', 'auto');
+            
+            const polygon = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+            polygon.setAttribute('points', '0 0, 10 3, 0 6');
+            polygon.setAttribute('fill', '#00ff00');
+            
+            marker.appendChild(polygon);
+            defs.appendChild(marker);
+            svg.appendChild(defs);
+        });
+    </script>
+</body>
+</html>

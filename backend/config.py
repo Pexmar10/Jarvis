@@ -51,6 +51,14 @@ class Config:
     CODEX_BIN = os.getenv("CODEX_BIN", "codex")
     CODEX_TIMEOUT_SECONDS = int(os.getenv("CODEX_TIMEOUT_SECONDS", "180"))
 
+    # OpenAI API
+    OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
+    JARVIS_CHAT_PROVIDER = os.getenv("JARVIS_CHAT_PROVIDER", "codex").lower()
+    JARVIS_OPENAI_MODEL = os.getenv("JARVIS_OPENAI_MODEL", "gpt-5-mini")
+    JARVIS_OPENAI_TIMEOUT_SECONDS = int(
+        os.getenv("JARVIS_OPENAI_TIMEOUT_SECONDS", "60")
+    )
+
     # Home / HomeKit
     HOME_PROVIDER = os.getenv("HOME_PROVIDER", "disabled").lower()
     HOME_ASSISTANT_URL = os.getenv("HOME_ASSISTANT_URL", "").rstrip("/")
@@ -64,6 +72,7 @@ class Config:
 
     # Tool defaults
     TOOL_TIMEOUT_DEFAULT = 30  # seconds
+    CALENDAR_TIMEOUT_SECONDS = int(os.getenv("CALENDAR_TIMEOUT_SECONDS", "60"))
     TOOL_MAX_OUTPUT_LENGTH = 4000  # characters
 
     @classmethod
@@ -207,6 +216,9 @@ class Config:
         - Codex Guide: {cls.CODEX_GUIDE_FILE}
         - Codex Binary: {cls.CODEX_BIN}
         - Codex Timeout: {cls.CODEX_TIMEOUT_SECONDS}s
+        - Chat Provider: {cls.JARVIS_CHAT_PROVIDER}
+        - OpenAI Model: {cls.JARVIS_OPENAI_MODEL}
+        - OpenAI Timeout: {cls.JARVIS_OPENAI_TIMEOUT_SECONDS}s
         - Home Provider: {cls.HOME_PROVIDER}
         - Log Level: {cls.LOG_LEVEL}
         - Log Directory: {cls.LOG_DIR}

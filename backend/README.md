@@ -138,6 +138,10 @@ You can also ask naturally in Telegram:
 Che appuntamenti ho domani?
 Che riunioni ho questa settimana?
 Mostrami la mia agenda oggi.
+Welche Termine habe ich heute?
+Was steht morgen in meinem Kalender?
+Welche Termine habe ich diese Woche?
+Was habe ich heute vor?
 ```
 
 Codex guidance is stored locally in `data/documents/codex_guidance.md` and is

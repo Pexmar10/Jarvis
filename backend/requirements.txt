@@ -6,9 +6,13 @@ fastapi>=0.104
 uvicorn>=0.24
 pydantic>=2.0
 python-dotenv>=1.0
+certifi>=2024.0
 
 # Data and Database
 sqlalchemy>=2.0
+
+# OpenAI API
+openai>=2.0
 
 # Vector/Document tools (for later)
 # chromadb>=0.4
